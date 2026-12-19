@@ -384,4 +384,20 @@
     <string name="settings_lsp_failed">内置 LSPosed 模块操作失败</string>
     <string name="home_open_settings">设置</string>
     <string name="home_open_settings_summary">打开设置：自定义背景、主题与内置 LSPosed 框架</string>
+    <string name="module_config_title">配置</string>
+    <string name="module_config_summary">管理模块 %1$s 的持久键值配置（ksud module config）</string>
+    <string name="module_config_empty">暂无配置项</string>
+    <string name="module_config_need_root">需要 Root 权限才能管理模块配置</string>
+    <string name="module_config_new">新增配置项</string>
+    <string name="module_config_edit">编辑配置项</string>
+    <string name="module_config_key">键</string>
+    <string name="module_config_value">值</string>
+    <string name="module_config_delete">删除配置项</string>
+    <string name="module_config_clear_all">清空全部配置</string>
+    <string name="module_config_saved">配置已保存</string>
+    <string name="module_config_save_failed">配置保存失败</string>
+    <string name="module_config_deleted">配置已删除</string>
+    <string name="module_config_delete_failed">配置删除失败</string>
+    <string name="module_config_cleared">配置已清空</string>
+    <string name="module_config_clear_failed">配置清空失败</string>
 </resources>

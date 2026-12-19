@@ -53,6 +53,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Delete
@@ -545,6 +546,7 @@ private fun ModuleList(
                     }
                 },
                 onExecuteAction = { actions.onExecuteModuleAction(module) },
+                onOpenConfig = { actions.onOpenModuleConfig(module) },
                 closeSearch = closeSearch
             )
         }
@@ -716,6 +718,7 @@ private fun ModuleItem(
     onAddShortcut: (ShortcutType) -> Unit,
     onOpenWebUi: () -> Unit,
     onExecuteAction: () -> Unit,
+    onOpenConfig: () -> Unit,
     closeSearch: () -> Unit
 ) {
     val hasDescription = module.description.isNotBlank()
@@ -959,6 +962,27 @@ private fun ModuleItem(
 
                         Spacer(Modifier.width(12.dp))
                     }
+                }
+
+                if (!module.remove) {
+                    FilledTonalButton(
+                        modifier = Modifier.defaultMinSize(52.dp, 32.dp),
+                        onClick = onOpenConfig,
+                        contentPadding = ButtonDefaults.TextButtonContentPadding
+                    ) {
+                        Icon(
+                            modifier = Modifier.size(20.dp),
+                            imageVector = Icons.Filled.Settings,
+                            contentDescription = stringResource(R.string.module_config_title),
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = 7.dp),
+                            fontFamily = MaterialTheme.typography.labelMedium.fontFamily,
+                            fontSize = MaterialTheme.typography.labelMedium.fontSize,
+                            text = stringResource(R.string.module_config_title)
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
                 }
 
                 FilledTonalButton(

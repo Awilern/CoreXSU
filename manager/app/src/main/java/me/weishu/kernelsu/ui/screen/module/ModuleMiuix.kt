@@ -140,6 +140,7 @@ import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Delete
 import top.yukonga.miuix.kmp.icon.symbol.Download
+import top.yukonga.miuix.kmp.icon.symbol.Settings
 import top.yukonga.miuix.kmp.icon.symbol.Sort1
 import top.yukonga.miuix.kmp.icon.symbol.Undo
 import top.yukonga.miuix.kmp.icon.symbol.UploadCloud
@@ -718,7 +719,8 @@ private fun ModuleList(
                         if (module.hasWebUi) {
                             actions.onOpenWebUi(module)
                         }
-                    }
+                    },
+                    onOpenConfig = { actions.onOpenModuleConfig(module) }
                 )
             }
 
@@ -738,7 +740,8 @@ fun ModuleItem(
     onUpdate: () -> Unit,
     onExecuteAction: () -> Unit,
     onAddActionShortcut: (ShortcutType) -> Unit,
-    onOpenWebUi: () -> Unit
+    onOpenWebUi: () -> Unit,
+    onOpenConfig: () -> Unit = {}
 ) {
     val secondaryContainer = colorScheme.secondaryContainer.copy(alpha = 0.8f)
     val actionIconTint = colorScheme.onSurface.copy(alpha = if (isInDarkTheme()) 0.7f else 0.9f)
@@ -982,6 +985,21 @@ fun ModuleItem(
                             fontSize = 15.sp
                         )
                     }
+                }
+            }
+            if (!module.remove) {
+                IconButton(
+                    minHeight = 35.dp,
+                    minWidth = 35.dp,
+                    onClick = onOpenConfig,
+                    backgroundColor = secondaryContainer,
+                ) {
+                    Icon(
+                        modifier = Modifier.size(20.dp),
+                        imageVector = MiuixIcons.Symbol.Settings.toImageVector(),
+                        tint = actionIconTint,
+                        contentDescription = stringResource(R.string.module_config_title),
+                    )
                 }
             }
             IconButton(

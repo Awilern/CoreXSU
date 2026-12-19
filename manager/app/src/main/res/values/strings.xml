@@ -390,4 +390,20 @@
     <string name="settings_lsp_failed">Failed to update the built-in LSPosed modules</string>
     <string name="home_open_settings">Settings</string>
     <string name="home_open_settings_summary">Open settings to change background, theme and the built-in LSPosed framework</string>
+    <string name="module_config_title">Config</string>
+    <string name="module_config_summary">Manage persistent key-value config for module %1$s (ksud module config)</string>
+    <string name="module_config_empty">No config entries yet</string>
+    <string name="module_config_need_root">Root access is required to manage module config</string>
+    <string name="module_config_new">New entry</string>
+    <string name="module_config_edit">Edit entry</string>
+    <string name="module_config_key">Key</string>
+    <string name="module_config_value">Value</string>
+    <string name="module_config_delete">Delete entry</string>
+    <string name="module_config_clear_all">Clear all config</string>
+    <string name="module_config_saved">Config saved</string>
+    <string name="module_config_save_failed">Failed to save config</string>
+    <string name="module_config_deleted">Config deleted</string>
+    <string name="module_config_delete_failed">Failed to delete config</string>
+    <string name="module_config_cleared">All config cleared</string>
+    <string name="module_config_clear_failed">Failed to clear config</string>
 </resources>

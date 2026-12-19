@@ -90,6 +90,7 @@ import me.weishu.kernelsu.ui.screen.appprofile.AppProfileScreen
 import me.weishu.kernelsu.ui.screen.colorpalette.ColorPaletteScreen
 import me.weishu.kernelsu.ui.screen.executemoduleaction.ExecuteModuleActionScreen
 import me.weishu.kernelsu.ui.screen.flash.FlashScreen
+import me.weishu.kernelsu.ui.screen.moduleconfig.ModuleConfigScreen
 import me.weishu.kernelsu.ui.screen.home.HomePager
 import me.weishu.kernelsu.ui.screen.install.InstallScreen
 import me.weishu.kernelsu.ui.screen.module.ModulePager
@@ -287,6 +288,9 @@ class MainActivity : ComponentActivity() {
                                     key.moduleId,
                                     key.fromShortcut
                                 )
+                            }
+                            entry<Route.ModuleConfig>(swipeDismiss = swipeDismiss) { key ->
+                                ModuleConfigScreen(key.moduleId, key.moduleName)
                             }
                             entry<Route.ScriptRun>(swipeDismiss = scriptRunSwipeDismiss) { key ->
                                 ScriptRunScreen(

@@ -88,5 +88,9 @@ sealed interface Route : NavKey, Parcelable {
 
     @Parcelize
     @Serializable
+    data class ModuleConfig(val moduleId: String, val moduleName: String = "") : Route
+
+    @Parcelize
+    @Serializable
     data class ScriptRun(@Serializable(with = ScriptRunArgSerializer::class) val arg: ScriptRunArg) : Route
 }

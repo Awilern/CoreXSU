@@ -169,6 +169,53 @@ fun getSuperuserCount(): Int {
     return Natives.getSuperuserCount()
 }
 
+data class ModuleConfigEntry(val key: String, val value: String)
+
+// Read all merged (persist + temp) config entries of a module via `ksud module config list`.
+fun getModuleConfigEntries(moduleId: String): List<ModuleConfigEntry> {
+    if (!MODULE_ID_REGEX.matches(moduleId)) return emptyList()
+    val shell = getRootShell()
+    val cmd = "KSU_MODULE=${moduleId.shellQuote()} ${getKsuDaemonPath()} module config list"
+    val result = shell.newJob().add(cmd).to(ArrayList<String>(), null).exec()
+    Log.i(TAG, "module config list $moduleId result: ${result.code}")
+    return result.out.mapNotNull { line ->
+        val trimmed = line.trimEnd('\r')
+        if (trimmed.isBlank() || trimmed == "No config entries found") return@mapNotNull null
+        val idx = trimmed.indexOf('=')
+        if (idx <= 0) return@mapNotNull null
+        ModuleConfigEntry(trimmed.substring(0, idx), trimmed.substring(idx + 1))
+    }
+}
+
+// Set a persistent config value for a module.
+fun setModuleConfig(moduleId: String, key: String, value: String, temp: Boolean = false): Boolean {
+    if (!MODULE_ID_REGEX.matches(moduleId)) return false
+    val shell = getRootShell()
+    val tempFlag = if (temp) "--temp " else ""
+    val cmd = "KSU_MODULE=${moduleId.shellQuote()} ${getKsuDaemonPath()} module config set $tempFlag${key.shellQuote()} ${value.shellQuote()}"
+    val result = shell.newJob().add(cmd).to(ArrayList<String>(), null).exec()
+    Log.i(TAG, "module config set $moduleId/$key result: ${result.code}")
+    return result.isSuccess
+}
+
+fun deleteModuleConfig(moduleId: String, key: String): Boolean {
+    if (!MODULE_ID_REGEX.matches(moduleId)) return false
+    val shell = getRootShell()
+    val cmd = "KSU_MODULE=${moduleId.shellQuote()} ${getKsuDaemonPath()} module config delete ${key.shellQuote()}"
+    val result = shell.newJob().add(cmd).to(ArrayList<String>(), null).exec()
+    Log.i(TAG, "module config delete $moduleId/$key result: ${result.code}")
+    return result.isSuccess
+}
+
+fun clearModuleConfig(moduleId: String): Boolean {
+    if (!MODULE_ID_REGEX.matches(moduleId)) return false
+    val shell = getRootShell()
+    val cmd = "KSU_MODULE=${moduleId.shellQuote()} ${getKsuDaemonPath()} module config clear"
+    val result = shell.newJob().add(cmd).to(ArrayList<String>(), null).exec()
+    Log.i(TAG, "module config clear $moduleId result: ${result.code}")
+    return result.isSuccess
+}
+
 fun toggleModule(id: String, enable: Boolean): Boolean {
     val cmd = if (enable) {
         "module enable $id"

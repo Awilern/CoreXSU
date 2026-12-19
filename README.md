@@ -1,52 +1,101 @@
 # CoreXSU
 
-基于 [KernelSU](https://github.com/tiann/KernelSU) v3.3.2 的 Android Root 管理器二改版本。
+> 基于 [KernelSU](https://github.com/tiann/KernelSU) v3.3.2 的 Android Root 管理器二改版本。
 
-- 包名：`io.github.corexsu`（可与官方 KernelSU 管理器共存）
-- 应用名：CoreXSU
-- 来源基线：KernelSU v3.3.2
+CoreXSU 在保留 KernelSU v3.3.2 原有能力的基础上，针对**日常使用体验**和**模块管理**做了增强：支持自定义应用背景、一键安装/启停内置 LSPosed 框架、批量启停模块、直接管理模块键值配置，并且默认以更干净的外观与独立的包名运行。
 
-## 主要改动
+- **包名**：`io.github.corexsu`（可与官方 KernelSU 管理器共存）
+- **应用名**：CoreXSU
+- **基线版本**：KernelSU v3.3.2
+- **目标平台**：arm64 / Android 15（KMI android15-6.6）
+- **当前状态**：仅修改了 Manager，内核与 ksud 与官方 v3.3.2 保持一致
 
-### 自定义背景
-- 设置页可**选择任意图片作为应用背景**，自动复制到应用私有目录并持久化；应用内所有页面（Miuix / Material）均透明化让背景透出。
-- 支持随时**移除自定义背景**，恢复默认主题底色。
+---
 
-### 内置 LSPosed 框架
-- APK 内置 **ZygiskNext 1.5.3 + LSPosed 2.2.3** 两个模块包（`assets/lsp/`），无需手动下载。
-- 设置页提供**内置 LSPosed 开关**：
-  - 打开：通过 `ksud module install` 自动安装缺失模块并启用，重启后生效。
-  - 关闭：禁用两个模块（保留安装，可随时重新启用）。
+## ✨ 功能特性
+
+### 🎨 自定义背景
+- 在「设置」中可**选择任意图片作为应用背景**，图片会复制到应用私有目录并持久化。
+- 背景开启时，应用内页面容器、顶栏、底栏会自动透明化，让背景图完整透出（兼容 Miuix 与 Material 两套 UI）。
+- 支持一键**移除自定义背景**，恢复默认主题底色。
+
+### 🧩 内置 LSPosed 框架（可开关）
+- APK 内置 **ZygiskNext 1.5.3** 与 **LSPosed 2.2.3** 两个模块包，无需手动下载或额外刷入。
+- 「设置 → 内置 LSPosed」开关：
+  - **打开**：自动检测并安装缺失模块（`ksud module install`），随后启用 `zygisksu` / `zygisk_lsposed`，重启后生效。
+  - **关闭**：禁用两个模块（保留安装，可随时重新启用）。
   - 无 root 时会提示需要 Root 权限。
+- 依赖 Zygisk 环境；首次开启后需重启设备使 LSPosed 生效。
 
-### 模块管理增强
-- 模块页菜单新增「全部启用 / 全部禁用」（跳过元模块），执行后提示重启生效或失败数量。
+### 🗂️ 模块管理增强
+- 模块页菜单新增「**全部启用 / 全部禁用**」（自动跳过元模块），操作后提示需要重启或失败数量。
+- 每个模块卡片新增「**配置**」入口，支持查看、新增、编辑、删除、清空模块的持久键值配置（基于 `ksud module config`，数据存于 `/data/adb/ksu/module_configs/<module_id>/`）。
+- 模块配置页面同样提供 Miuix / Material 双套 UI。
 
-### 品牌与链接
+### 🎨 品牌与链接
 - 应用图标：绿色 V 形图标。
-- 首页「GitHub 仓库」「CoreXSU」与关于页源码链接均指向本仓库。
-- 无 root / 未识别 manager 时，首页提供「设置」入口，方便进入设置页。
+- 首页「支持 / GitHub 仓库」「CoreXSU」与关于页源码链接均指向本仓库。
+- 无 root / 未识别 manager 时，首页提供「设置」入口，方便进入设置页使用上述功能。
 
-## 构建
+### 🔧 原有能力
+- 基于 KernelSU v3.3.2 的完整 Root 管理：超级用户授权、模块安装与管理、App Profile、SUSFS 兼容、深色/浅色主题、Material / Miuix 双 UI 等。
+- 页面结构、权限与模块挂载逻辑与上游保持一致，便于后续跟进上游更新。
 
-Manager（需要 JDK 21、Android SDK、NDK 30、ARM 版 build-tools/CMake；完整环境与排错见本机开发记录）：
+---
+
+## 📱 使用说明
+
+1. 安装 `CoreXSU_*-debug.apk`（或你自行签名的 release 包）。
+2. 未 root 时也可打开应用：首页会提供「设置」入口，可先体验自定义背景等功能。
+3. **LSPosed**：进入「设置 → 内置 LSPosed」打开开关（需要 Root），重启后生效。
+4. **模块配置**：进入「模块」页，在目标模块卡片点击「配置」即可管理键值。
+
+---
+
+## 🛠️ 构建
+
+Manager 构建需要：JDK 21、Android SDK（build-tools 37.0.0、platforms android-37）、Android NDK 30.0.16248370、CMake 3.22.1/3.31.6、Gradle 9.9.3，以及位于 `manager/app/src/main/jniLibs/arm64-v8a/libksud.so` 的 arm64 ksud 二进制。
 
 ```bash
+# 1. 构建 ksud（需要 Rust + cargo-ndk + NDK，目标 API 26）
+export PATH=$HOME/.cargo/bin:$PATH
+export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370
+export ANDROID_NDK_ROOT=$ANDROID_NDK_HOME
+export LIBCLANG_PATH=/usr/lib/llvm-18/lib
+cargo ndk -t arm64-v8a --platform 26 build --release -p ksud
+
+# 2. 放入 Manager 的 jniLibs
+cp target/aarch64-linux-android/release/ksud manager/app/src/main/jniLibs/arm64-v8a/libksud.so
+
+# 3. 构建 Manager APK
 cd manager
 ./gradlew :app:assembleDebug -PKSU_PACKAGE_NAME=io.github.corexsu -PKSU_NAME=CoreXSU
 ```
 
 产物：`manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 
-内核与 ksud 与官方 KernelSU v3.3.2 保持一致（当前只改了管理器）。
+> 说明：本仓库当前只修改了 Manager；内核模块与 ksud 未做功能改动。重新编译的 ksud 使用 Android API 26 链接，以提供 `sigtimedwait` / `__system_property_read_callback` 等符号。
 
-## 说明
+---
 
-- 目前内核包名 `KSU_PACKAGE_NAME` 仍为官方 `me.weishu.kernelsu`，因此新包名管理器可与官方管理器共存，但内核不会把它识别为 manager；如需完整管理器识别，需要改内核包名并重编 LKM。
-- 内置 LSPosed 需要 Root 与 Zygisk 环境；无 root 时设置页仍可打开，但开关会提示需要 Root。
+## ⚠️ 注意事项
+
+- 内核包名 `KSU_PACKAGE_NAME` 仍为官方 `me.weishu.kernelsu`，因此新包名的 Manager 可与官方 Manager 共存，但内核不会把它识别为 manager。如需完整管理器识别，需要修改内核包名并重新编译 LKM。
+- 内置 LSPosed 需要 Root 与 Zygisk 环境；无 root 时设置页可打开，但开关会提示需要 Root。
+- 自定义背景图片保存在应用私有目录，卸载应用后会被清除。
+- 模块配置的键名需符合 `^[a-zA-Z][a-zA-Z0-9._-]+$`，值最长 1MB，每个模块最多 32 项（由 ksud 校验）。
 - 本项目基于 KernelSU（GPL-2.0 / GPL-3.0），遵循其许可证。
 
-## 相关链接
+---
 
-- 仓库：https://github.com/Awilern/CoreXSU
-- 上游：https://github.com/tiann/KernelSU
+## 🔗 相关链接
+
+- **本仓库**：https://github.com/Awilern/CoreXSU
+- **上游 KernelSU**：https://github.com/tiann/KernelSU
+- **KernelSU 文档**：https://kernelsu.org/
+
+---
+
+## 📋 更新记录
+
+- **2026-12-19**：移除隐藏与痕迹页面；新增自定义背景、内置 LSPosed 框架（ZygiskNext + LSPosed）、模块键值配置管理、首页无 root 设置入口；重建 arm64 ksud 与 Manager APK。

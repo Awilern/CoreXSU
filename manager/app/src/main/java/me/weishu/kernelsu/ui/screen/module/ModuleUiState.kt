@@ -86,4 +86,5 @@ data class ModuleActions(
     val onExecuteModuleAction: (Module) -> Unit,
     val onEnableAllModules: () -> Unit,
     val onDisableAllModules: () -> Unit,
+    val onOpenModuleConfig: (Module) -> Unit,
 )

@@ -201,6 +201,9 @@ fun ModulePager(
         onDisableAllModules = {
             viewModel.setAllModulesEnabled(false)
         },
+        onOpenModuleConfig = { module ->
+            navigator.push(Route.ModuleConfig(module.id, module.name))
+        },
     )
 
     when (uiMode) {
