@@ -1,6 +1,12 @@
 package me.weishu.kernelsu.ui.screen.settings
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import android.net.Uri
+import androidx.compose.ui.platform.LocalContext
+import me.weishu.kernelsu.ksuApp
+import java.io.File
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +47,21 @@ fun SettingPager(
         onPauseOrDispose { }
     }
 
+    val context = LocalContext.current
+    val bgPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            runCatching {
+                val target = File(ksuApp.filesDir, "custom_background")
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    target.outputStream().use { output -> input.copyTo(output) }
+                }
+                viewModel.setCustomBackground(target.absolutePath)
+            }
+        }
+    }
+
     val actions = SettingsScreenActions(
         onSetCheckUpdate = viewModel::setCheckUpdate,
         onSetCheckModuleUpdate = viewModel::setCheckModuleUpdate,
@@ -49,8 +70,6 @@ fun SettingPager(
             viewModel.setUiMode(if (index == 0) UiMode.Miuix.value else UiMode.Material.value)
         },
         onOpenProfileTemplate = { navigator.push(Route.AppProfileTemplate) },
-        onOpenHideTrace = { navigator.push(Route.HideTrace) },
-        onOpenHideTraceDebug = { navigator.push(Route.HideTraceDebug) },
         onSetSuCompatMode = viewModel::setSuCompatMode,
         onSetKernelUmountEnabled = viewModel::setKernelUmountEnabled,
         onSetSelinuxHideEnabled = viewModel::setSelinuxHideEnabled,
@@ -62,6 +81,14 @@ fun SettingPager(
         onSetAutoJailbreak = viewModel::setAutoJailbreak,
         onSetUseSoftReboot = viewModel::setUseSoftReboot,
         onOpenAbout = { navigator.push(Route.About) },
+        onSetCustomBackground = viewModel::setCustomBackground,
+        onPickCustomBackground = {
+            bgPicker.launch("image/*")
+        },
+        onClearCustomBackground = {
+            viewModel.setCustomBackground("")
+        },
+        onSetLspEnabled = viewModel::setLspEnabled,
     )
 
     when (LocalUiMode.current) {

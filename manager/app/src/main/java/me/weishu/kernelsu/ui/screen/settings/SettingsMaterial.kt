@@ -20,8 +20,10 @@ import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.DeveloperMode
+import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.DisplaySettings
 import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LayersClear
 import androidx.compose.material.icons.filled.Palette
@@ -148,6 +150,45 @@ fun SettingPagerMaterial(
                         )
                     }
                 }
+            )
+
+            SegmentedColumn(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
+                content = listOf(
+                    {
+                        val bg = uiState.customBackground
+                        SegmentedListItem(
+                            onClick = actions.onPickCustomBackground,
+                            headlineContent = { Text(stringResource(id = R.string.settings_custom_background)) },
+                            supportingContent = {
+                                Text(
+                                    stringResource(
+                                        if (bg.isBlank()) R.string.settings_custom_background_none
+                                        else R.string.settings_custom_background_set
+                                    )
+                                )
+                            },
+                            leadingContent = { Icon(Icons.Filled.Image, stringResource(id = R.string.settings_custom_background)) },
+                        )
+                    },
+                    {
+                        if (uiState.customBackground.isNotBlank()) {
+                            SegmentedListItem(
+                                onClick = actions.onClearCustomBackground,
+                                headlineContent = { Text(stringResource(id = R.string.settings_custom_background_clear)) },
+                            )
+                        }
+                    },
+                    {
+                        SegmentedSwitchItem(
+                            icon = Icons.Filled.Extension,
+                            title = stringResource(id = R.string.settings_lsp),
+                            summary = stringResource(id = R.string.settings_lsp_summary),
+                            checked = uiState.lspEnabled,
+                            onCheckedChange = actions.onSetLspEnabled
+                        )
+                    }
+                )
             )
 
             val profileTemplate = stringResource(id = R.string.settings_profile_template)
@@ -342,42 +383,6 @@ fun SettingPagerMaterial(
                     )
                 )
             }
-
-            SegmentedColumn(
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
-                content = listOf(
-                    {
-                        val hideTrace = stringResource(id = R.string.hide_trace)
-                        SegmentedListItem(
-                            onClick = actions.onOpenHideTrace,
-                            headlineContent = { Text(hideTrace) },
-                            supportingContent = { Text(stringResource(id = R.string.hide_trace_summary)) },
-                            leadingContent = { Icon(Icons.Filled.Security, hideTrace) },
-                            trailingContent = {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                    null
-                                )
-                            }
-                        )
-                    },
-                    {
-                        val hideTraceDebug = stringResource(id = R.string.hide_trace_debug)
-                        SegmentedListItem(
-                            onClick = actions.onOpenHideTraceDebug,
-                            headlineContent = { Text(hideTraceDebug) },
-                            supportingContent = { Text(stringResource(id = R.string.hide_trace_debug_summary)) },
-                            leadingContent = { Icon(Icons.Filled.Security, hideTraceDebug) },
-                            trailingContent = {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                    null
-                                )
-                            }
-                        )
-                    }
-                )
-            )
 
             SegmentedColumn(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),

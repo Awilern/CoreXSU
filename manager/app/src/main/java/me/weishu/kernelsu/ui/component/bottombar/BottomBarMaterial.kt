@@ -29,6 +29,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.LocalMainPagerState
+import me.weishu.kernelsu.ui.util.LocalHasCustomBackground
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun BottomBarMaterial(navigationBadge: NavigationBadgeState) {
@@ -45,7 +47,7 @@ fun BottomBarMaterial(navigationBadge: NavigationBadgeState) {
     )
 
     ShortNavigationBar(
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        containerColor = if (LocalHasCustomBackground.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
         windowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(
             WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
         )

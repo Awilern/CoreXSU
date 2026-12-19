@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.DeveloperBoard
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.VolunteerActivism
@@ -129,25 +130,25 @@ fun HomePagerMaterial(
             if (state.showRootWarning) {
                 WarningCard(stringResource(id = R.string.grant_root_failed))
             }
-            if (!state.isManager) {
-                SegmentedColumn(modifier = Modifier.fillMaxWidth()) {
-                    item {
-                        SegmentedListItem(
-                            onClick = actions.onOpenHideTraceDebug,
-                            headlineContent = { Text(stringResource(R.string.hide_trace_debug)) },
-                            supportingContent = { Text(stringResource(R.string.hide_trace_debug_summary)) },
-                            leadingContent = { Icon(Icons.Filled.Security, stringResource(R.string.hide_trace_debug)) },
-                            trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
-                        )
-                    }
-                }
-            }
             StatusCard(
                 state = state,
                 actions = actions,
             )
             InfoCard(systemInfo = state.systemInfo)
             SupportLinks(onOpenUrl = actions.onOpenUrl)
+            if (!Natives.isFullFeatured()) {
+                SegmentedColumn(modifier = Modifier.fillMaxWidth()) {
+                    item {
+                        SegmentedListItem(
+                            onClick = actions.onOpenSettings,
+                            headlineContent = { Text(stringResource(R.string.home_open_settings)) },
+                            supportingContent = { Text(stringResource(R.string.home_open_settings_summary)) },
+                            leadingContent = { Icon(Icons.Filled.Settings, stringResource(R.string.home_open_settings)) },
+                            trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                        )
+                    }
+                }
+            }
             Spacer(
                 Modifier.height(
                     bottomInnerPadding + if (!Natives.isFullFeatured())

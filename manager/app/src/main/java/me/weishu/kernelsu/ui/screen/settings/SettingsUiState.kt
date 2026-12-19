@@ -61,7 +61,13 @@ data class SettingsUiState(
     val autoJailbreak: Boolean = false,
 
     // Soft Reboot
-    val useSoftReboot: Boolean = false
+    val useSoftReboot: Boolean = false,
+
+    // Custom background
+    val customBackground: String = "",
+
+    // Built-in LSPosed framework
+    val lspEnabled: Boolean = false,
 )
 
 @Immutable
@@ -71,8 +77,6 @@ data class SettingsScreenActions(
     val onOpenTheme: () -> Unit,
     val onSetUiModeIndex: (Int) -> Unit,
     val onOpenProfileTemplate: () -> Unit,
-    val onOpenHideTrace: () -> Unit,
-    val onOpenHideTraceDebug: () -> Unit,
     val onSetSuCompatMode: (Int) -> Unit,
     val onSetKernelUmountEnabled: (Boolean) -> Unit,
     val onSetSelinuxHideEnabled: (Boolean) -> Unit,
@@ -84,4 +88,8 @@ data class SettingsScreenActions(
     val onSetAutoJailbreak: (Boolean) -> Unit,
     val onSetUseSoftReboot: (Boolean) -> Unit,
     val onOpenAbout: () -> Unit,
+    val onSetCustomBackground: (String) -> Unit,
+    val onSetLspEnabled: (Boolean) -> Unit,
+    val onPickCustomBackground: () -> Unit,
+    val onClearCustomBackground: () -> Unit,
 )

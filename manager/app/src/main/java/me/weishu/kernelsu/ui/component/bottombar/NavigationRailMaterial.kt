@@ -41,6 +41,8 @@ import kotlinx.coroutines.launch
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.data.repository.SettingsRepositoryImpl
 import me.weishu.kernelsu.ui.LocalMainPagerState
+import me.weishu.kernelsu.ui.util.LocalHasCustomBackground
+import androidx.compose.ui.graphics.Color
 
 @Composable
 internal fun rememberMaterialNavigationRailState(): WideNavigationRailState {
@@ -80,7 +82,7 @@ internal fun NavigationRailMaterial(
         modifier = modifier.fillMaxHeight(),
         state = state,
         colors = WideNavigationRailDefaults.colors().copy(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = if (LocalHasCustomBackground.current) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
         ),
         windowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(

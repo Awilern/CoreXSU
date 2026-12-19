@@ -30,6 +30,10 @@ interface SettingsRepository {
     var suLogFilters: Set<String>?
     var autoJailbreak: Boolean
     var useSoftReboot: Boolean
+    /** Custom background image URI/path, empty = none. */
+    var customBackground: String
+    /** Built-in LSPosed framework toggle. */
+    var lspEnabled: Boolean
     val intentToken: String
 
     suspend fun getSuCompatStatus(): String

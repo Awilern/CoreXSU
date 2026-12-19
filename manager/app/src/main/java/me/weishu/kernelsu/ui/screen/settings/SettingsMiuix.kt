@@ -129,6 +129,36 @@ fun SettingPagerMiuix(
                         )
                     }
 
+                    Card(
+                        modifier = Modifier
+                            .padding(top = 12.dp)
+                            .fillMaxWidth(),
+                    ) {
+                        val bg = uiState.customBackground
+                        val bgSummary = if (bg.isBlank()) {
+                            stringResource(id = R.string.settings_custom_background_none)
+                        } else {
+                            stringResource(id = R.string.settings_custom_background_set)
+                        }
+                        ArrowPreference(
+                            title = stringResource(id = R.string.settings_custom_background),
+                            summary = bgSummary,
+                            onClick = actions.onPickCustomBackground
+                        )
+                        if (bg.isNotBlank()) {
+                            ArrowPreference(
+                                title = stringResource(id = R.string.settings_custom_background_clear),
+                                onClick = actions.onClearCustomBackground
+                            )
+                        }
+                        SwitchPreference(
+                            title = stringResource(id = R.string.settings_lsp),
+                            summary = stringResource(id = R.string.settings_lsp_summary),
+                            checked = uiState.lspEnabled,
+                            onCheckedChange = actions.onSetLspEnabled
+                        )
+                    }
+
                     KsuIsValid {
                         Card(
                             modifier = Modifier
@@ -297,22 +327,6 @@ fun SettingPagerMiuix(
                         }
                     }
 
-                    Card(
-                        modifier = Modifier
-                            .padding(top = 12.dp)
-                            .fillMaxWidth(),
-                    ) {
-                        ArrowPreference(
-                            title = stringResource(id = R.string.hide_trace),
-                            summary = stringResource(id = R.string.hide_trace_summary),
-                            onClick = actions.onOpenHideTrace
-                        )
-                        ArrowPreference(
-                            title = stringResource(id = R.string.hide_trace_debug),
-                            summary = stringResource(id = R.string.hide_trace_debug_summary),
-                            onClick = actions.onOpenHideTraceDebug
-                        )
-                    }
 
                     Card(
                         modifier = Modifier

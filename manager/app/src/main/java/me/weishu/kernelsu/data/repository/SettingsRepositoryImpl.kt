@@ -170,6 +170,14 @@ class SettingsRepositoryImpl : SettingsRepository {
         get() = prefs.getBoolean(KEY_USE_SOFT_REBOOT, false)
         set(value) = prefs.edit { putBoolean(KEY_USE_SOFT_REBOOT, value) }
 
+    override var customBackground: String
+        get() = prefs.getString("custom_background", "") ?: ""
+        set(value) = prefs.edit { putString("custom_background", value) }
+
+    override var lspEnabled: Boolean
+        get() = prefs.getBoolean("lsp_enabled", false)
+        set(value) = prefs.edit { putBoolean("lsp_enabled", value) }
+
     override val intentToken: String
         get() {
         val existing = prefs.getString(INTENT_TOKEN_KEY, null)

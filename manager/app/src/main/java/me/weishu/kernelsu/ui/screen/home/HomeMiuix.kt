@@ -165,15 +165,6 @@ fun HomePagerMiuix(
                         if (state.showRootWarning) {
                             WarningCard(stringResource(id = R.string.grant_root_failed))
                         }
-                        if (!state.isManager) {
-                            Card(modifier = Modifier.fillMaxWidth()) {
-                                ArrowPreference(
-                                    title = stringResource(R.string.hide_trace_debug),
-                                    summary = stringResource(R.string.hide_trace_debug_summary),
-                                    onClick = actions.onOpenHideTraceDebug,
-                                )
-                            }
-                        }
                         StatusCard(
                             state = state,
                             actions = actions,
@@ -186,6 +177,15 @@ fun HomePagerMiuix(
                             onOpenUrl = actions.onOpenUrl,
                             modifier = Modifier.fillMaxWidth(),
                         )
+                        if (!Natives.isFullFeatured()) {
+                            Card(modifier = Modifier.fillMaxWidth()) {
+                                ArrowPreference(
+                                    title = stringResource(R.string.home_open_settings),
+                                    summary = stringResource(R.string.home_open_settings_summary),
+                                    onClick = actions.onOpenSettings,
+                                )
+                            }
+                        }
                         Spacer(
                             Modifier.height(
                                 bottomInnerPadding + if (!Natives.isFullFeatured())

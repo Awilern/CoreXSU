@@ -49,14 +49,6 @@ sealed interface Route : NavKey, Parcelable {
 
     @Parcelize
     @Serializable
-    data object HideTrace : Route
-
-    @Parcelize
-    @Serializable
-    data object HideTraceDebug : Route
-
-    @Parcelize
-    @Serializable
     data object ColorPalette : Route
 
     @Parcelize

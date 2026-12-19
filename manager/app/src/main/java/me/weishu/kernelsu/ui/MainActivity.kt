@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.systemBars
@@ -96,7 +97,6 @@ import me.weishu.kernelsu.ui.screen.modulerepo.ModuleRepoDetailScreen
 import me.weishu.kernelsu.ui.screen.modulerepo.ModuleRepoScreen
 import me.weishu.kernelsu.ui.screen.scriptrun.ScriptRunScreen
 import me.weishu.kernelsu.ui.screen.settings.SettingPager
-import me.weishu.kernelsu.ui.screen.hidetrace.HideTraceScreen
 import me.weishu.kernelsu.ui.screen.sulog.SulogScreen
 import me.weishu.kernelsu.ui.screen.superuser.SuperUserPager
 import me.weishu.kernelsu.ui.screen.template.AppProfileTemplateScreen
@@ -107,6 +107,8 @@ import me.weishu.kernelsu.ui.theme.LocalEnableBlur
 import me.weishu.kernelsu.ui.theme.LocalEnableFloatingBottomBar
 import me.weishu.kernelsu.ui.theme.LocalEnableNavigationBadge
 import me.weishu.kernelsu.ui.theme.LocalModuleDescriptionMaxLines
+import me.weishu.kernelsu.ui.util.CustomBackgroundLayer
+import me.weishu.kernelsu.ui.util.LocalHasCustomBackground
 import me.weishu.kernelsu.ui.util.LocalPageBackdrop
 import me.weishu.kernelsu.ui.util.getSuperuserCount
 import me.weishu.kernelsu.ui.util.install
@@ -202,6 +204,7 @@ class MainActivity : ComponentActivity() {
                 LocalEnableNavigationBadge provides uiState.enableNavigationBadge,
                 LocalModuleDescriptionMaxLines provides uiState.moduleDescriptionMaxLines,
                 LocalUiMode provides uiMode,
+                LocalHasCustomBackground provides uiState.customBackground.isNotBlank(),
             ) {
                 KernelSUTheme(appSettings = appSettings, uiMode = uiMode) {
                     val swipeDismiss = if (uiState.enableSwipeDismiss) {
@@ -253,12 +256,6 @@ class MainActivity : ComponentActivity() {
                             entry<Route.Sulog>(swipeDismiss = swipeDismiss) { key ->
                                 GlassSearchRoute(active = navigator.current() == key) { SulogScreen() }
                             }
-                            entry<Route.HideTrace>(swipeDismiss = swipeDismiss) {
-                                HideTraceScreen()
-                            }
-                            entry<Route.HideTraceDebug>(swipeDismiss = swipeDismiss) {
-                                HideTraceScreen(preview = true)
-                            }
                             entry<Route.ColorPalette>(swipeDismiss = swipeDismiss) { ColorPaletteScreen() }
                             entry<Route.AppProfileTemplate>(swipeDismiss = swipeDismiss) { AppProfileTemplateScreen() }
                             entry<Route.TemplateEditor>(swipeDismiss = swipeDismiss) { key -> TemplateEditorScreen(key.template, key.readOnly) }
@@ -306,12 +303,21 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
+                    val customBackground = uiState.customBackground
                     when (uiMode) {
                         UiMode.Material -> androidx.compose.material3.Scaffold(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                            containerColor = if (customBackground.isNotBlank()) androidx.compose.ui.graphics.Color.Transparent
+                            else MaterialTheme.colorScheme.surfaceContainer
                         ) {
                             IntentDispatcher(intentChannel = intentChannel)
-                            navDisplay()
+                            if (customBackground.isNotBlank()) {
+                                Box(Modifier.fillMaxSize()) {
+                                    CustomBackgroundLayer(customBackground, Modifier.fillMaxSize())
+                                    navDisplay()
+                                }
+                            } else {
+                                navDisplay()
+                            }
                         }
 
                         UiMode.Miuix -> {
@@ -322,6 +328,9 @@ class MainActivity : ComponentActivity() {
                                         IntentDispatcher(intentChannel = intentChannel)
                                         GlassMenuHost {
                                             Box(Modifier.then(if (pageBackdrop != null) Modifier.layerBackdrop(pageBackdrop) else Modifier)) {
+                                                if (customBackground.isNotBlank()) {
+                                                    CustomBackgroundLayer(customBackground, Modifier.fillMaxSize())
+                                                }
                                                 navDisplay()
                                             }
                                         }
@@ -507,7 +516,8 @@ fun MainScreen(
 
             when (uiMode) {
                 UiMode.Material -> androidx.compose.material3.Scaffold(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    containerColor = if (LocalHasCustomBackground.current) androidx.compose.ui.graphics.Color.Transparent
+                    else MaterialTheme.colorScheme.surfaceContainer
                 ) {
                     Row {
                         if (materialRailState != null) {
@@ -548,7 +558,8 @@ fun MainScreen(
             when (uiMode) {
                 UiMode.Material -> androidx.compose.material3.Scaffold(
                     bottomBar = bottomBar,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    containerColor = if (LocalHasCustomBackground.current) androidx.compose.ui.graphics.Color.Transparent
+                    else MaterialTheme.colorScheme.surfaceContainer
                 ) { innerPadding ->
                     pagerContent(innerPadding.calculateBottomPadding())
                 }

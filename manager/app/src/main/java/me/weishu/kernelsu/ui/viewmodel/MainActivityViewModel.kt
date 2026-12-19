@@ -53,6 +53,8 @@ class MainActivityViewModel(
             pagerInterceptionMode = settingRepo.pagerInterceptionMode,
             moduleDescriptionMaxLines = settingRepo.moduleDescriptionMaxLines,
             uiMode = UiMode.fromValue(settingRepo.uiMode),
+            customBackground = settingRepo.customBackground,
+            lspEnabled = settingRepo.lspEnabled,
         )
     }
 
@@ -71,6 +73,8 @@ class MainActivityViewModel(
             "enable_swipe_dismiss",
             "pager_interception_mode",
             "ui_mode",
+            "custom_background",
+            "lsp_enabled",
         )
     }
 }

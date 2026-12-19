@@ -18,6 +18,8 @@ import me.weishu.kernelsu.data.repository.SettingsRepositoryImpl
 import me.weishu.kernelsu.ksuApp
 import me.weishu.kernelsu.ui.screen.settings.SettingsUiState
 import me.weishu.kernelsu.ui.theme.ColorMode
+import me.weishu.kernelsu.ui.util.LspManager
+import me.weishu.kernelsu.ui.util.rootAvailable
 
 class SettingsViewModel(
     private val repo: SettingsRepository = SettingsRepositoryImpl()
@@ -90,6 +92,8 @@ class SettingsViewModel(
             val autoJailbreak = repo.autoJailbreak
             val useSoftReboot = repo.useSoftReboot
             val isLateLoadMode = Natives.isLateLoadMode
+            val customBackground = repo.customBackground
+            val lspEnabled = repo.lspEnabled
 
             _uiState.update {
                 it.copy(
@@ -129,6 +133,8 @@ class SettingsViewModel(
                     autoJailbreak = autoJailbreak,
                     useSoftReboot = useSoftReboot,
                     isLateLoadMode = isLateLoadMode,
+                    customBackground = customBackground,
+                    lspEnabled = lspEnabled,
                 )
             }
         }
@@ -370,6 +376,32 @@ class SettingsViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             if (repo.setDefaultUmountModules(enabled)) {
                 _uiState.update { it.copy(isDefaultUmountModules = enabled) }
+            }
+        }
+    }
+
+    fun setCustomBackground(path: String) {
+        repo.customBackground = path
+        _uiState.update { it.copy(customBackground = path) }
+    }
+
+    fun setLspEnabled(enabled: Boolean) {
+        repo.lspEnabled = enabled
+        _uiState.update { it.copy(lspEnabled = enabled) }
+        viewModelScope.launch(Dispatchers.IO) {
+            if (!rootAvailable()) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(ksuApp, R.string.settings_lsp_need_root, Toast.LENGTH_LONG).show()
+                }
+                return@launch
+            }
+            val ok = if (enabled) LspManager.enable() else LspManager.disable()
+            withContext(Dispatchers.Main) {
+                Toast.makeText(
+                    ksuApp,
+                    if (ok) R.string.settings_lsp_applied else R.string.settings_lsp_failed,
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
     }

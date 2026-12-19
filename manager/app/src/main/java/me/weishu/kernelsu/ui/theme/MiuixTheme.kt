@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowInsetsControllerCompat
 import com.materialkolor.dynamiccolor.ColorSpec
+import me.weishu.kernelsu.ui.util.LocalHasCustomBackground
 import me.weishu.kernelsu.ui.webui.MonetColorsProvider
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.Colors
@@ -40,8 +41,14 @@ fun MiuixKernelSUTheme(
                 }
             }
             val colors = MiuixTheme.colorScheme
+            val hasCustomBackground = LocalHasCustomBackground.current
             val pureBlack = appSettings.miuixPureBlack && appSettings.colorMode.isMonet && darkTheme
-            MiuixTheme(colors = if (pureBlack) colors.withPureBlackBackground() else colors) {
+            val themedColors = when {
+                hasCustomBackground -> colors.withCustomBackgroundTransparent()
+                pureBlack -> colors.withPureBlackBackground()
+                else -> colors
+            }
+            MiuixTheme(colors = themedColors) {
                 MonetColorsProvider.UpdateCss()
                 content()
             }
@@ -81,3 +88,5 @@ internal fun rememberMiuixThemeController(appSettings: AppSettings, darkTheme: B
 }
 
 internal fun Colors.withPureBlackBackground(): Colors = copy(background = Color.Black, surface = Color.Black)
+
+internal fun Colors.withCustomBackgroundTransparent(): Colors = copy(background = Color.Transparent, surface = Color.Transparent)
