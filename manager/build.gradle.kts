@@ -25,11 +25,14 @@ fun getGitDescribe(): String {
     return process.inputStream.bufferedReader().use { it.readText().trim() }
 }
 
+// CoreXSU releases are based on upstream v3.3.2 whose versionCode is 32767.
+// Keep the same versionCode so the in-app update check does not offer the official
+// KernelSU release as an update for this fork, and use a stable name because the
+// upstream tag is not an ancestor of the fork's squashed history.
 fun getVersionCode(): Int {
-    val commitCount = getGitCommitCount()
-    return 30000 + commitCount
+    return 32767
 }
 
 fun getVersionName(): String {
-    return getGitDescribe()
+    return "v3.3.2-corexsu"
 }

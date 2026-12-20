@@ -34,6 +34,11 @@ on:
         required: false
         default: ''
         type: string
+      ksu_version:
+        description: 'kernel KSU_VERSION override (e.g. 32767 for v3.3.2)'
+        required: false
+        default: ''
+        type: string
 jobs:
   build-lkm:
     strategy:
@@ -53,3 +58,4 @@ jobs:
       package_name: ${{ inputs.package_name || '' }}
       expected_size: ${{ inputs.expected_size || '' }}
       expected_hash: ${{ inputs.expected_hash || '' }}
+      ksu_version: ${{ inputs.ksu_version || '' }}
