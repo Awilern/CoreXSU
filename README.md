@@ -1,5 +1,7 @@
 # CoreXSU
 
+**中文** | [English](README_EN.md)
+
 > 基于 [KernelSU](https://github.com/tiann/KernelSU) v3.3.2 的 Android Root 管理器二改版本。
 
 CoreXSU 在保留 KernelSU v3.3.2 原有能力的基础上，针对**日常使用体验**和**模块管理**做了增强：支持自定义应用背景、一键安装/启停内置 LSPosed 框架、批量启停模块、直接管理模块键值配置，并且默认以更干净的外观与独立的包名运行。
@@ -31,11 +33,6 @@ CoreXSU 在保留 KernelSU v3.3.2 原有能力的基础上，针对**日常使�
 - 模块页菜单新增「**全部启用 / 全部禁用**」（自动跳过元模块），操作后提示需要重启或失败数量。
 - 每个模块卡片新增「**配置**」入口，支持查看、新增、编辑、删除、清空模块的持久键值配置（基于 `ksud module config`，数据存于 `/data/adb/ksu/module_configs/<module_id>/`）。
 - 模块配置页面同样提供 Miuix / Material 双套 UI。
-
-### 🎨 品牌与链接
-- 应用图标：绿色 V 形图标。
-- 首页「支持 / GitHub 仓库」「CoreXSU」与关于页源码链接均指向本仓库。
-- 无 root / 未识别 manager 时，首页提供「设置」入口，方便进入设置页使用上述功能。
 
 ### 🔧 原有能力
 - 基于 KernelSU v3.3.2 的完整 Root 管理：超级用户授权、模块安装与管理、App Profile、SUSFS 兼容、深色/浅色主题、Material / Miuix 双 UI 等。
@@ -99,3 +96,10 @@ cd manager
 ## 📋 更新记录
 
 - **2026-12-19**：移除隐藏与痕迹页面；新增自定义背景、内置 LSPosed 框架（ZygiskNext + LSPosed）、模块键值配置管理、首页无 root 设置入口；重建 arm64 ksud 与 Manager APK。
+
+---
+
+## ⬇️ 下载管理器
+
+- **CoreXSU 管理器 APK（debug，arm64）**：[下载](https://github.com/Awilern/CoreXSU/releases/download/v3.3.2-corexsu/CoreXSU-v3.3.2-debug.apk)
+- 发布页：[v3.3.2-corexsu](https://github.com/Awilern/CoreXSU/releases/tag/v3.3.2-corexsu)
