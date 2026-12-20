@@ -88,10 +88,11 @@ Output: `manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 ## 📋 Changelog
 
 - **2026-12-19**: Removed hide-trace page; added custom background, built-in LSPosed framework (ZygiskNext + LSPosed), module key-value config management, and a Home settings entry when not rooted; rebuilt arm64 ksud and the Manager APK.
+- **2026-12-20**: Version pinned to `v3.3.2-corexsu` (32767); bundled a custom android15-6.6 kernel module (package `io.github.corexsu` + CoreXSU signature) so Ghost Key jailbreak recognizes CoreXSU as the manager.
 
 ---
 
 ## ⬇️ Download Manager
 
-- **CoreXSU Manager APK (debug, arm64)**: [Download](https://github.com/Awilern/CoreXSU/releases/download/v3.3.2-corexsu/CoreXSU-v3.3.2-debug.apk)
+- **CoreXSU Manager APK (debug, arm64)**: [Download](https://github.com/Awilern/CoreXSU/releases/download/v3.3.2-corexsu/CoreXSU-v3.3.2-debug.apk) (version `v3.3.2-corexsu`, versionCode `32767`)
 - Releases page: [v3.3.2-corexsu](https://github.com/Awilern/CoreXSU/releases/tag/v3.3.2-corexsu)

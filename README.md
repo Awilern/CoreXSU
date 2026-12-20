@@ -96,10 +96,11 @@ cd manager
 ## 📋 更新记录
 
 - **2026-12-19**：移除隐藏与痕迹页面；新增自定义背景、内置 LSPosed 框架（ZygiskNext + LSPosed）、模块键值配置管理、首页无 root 设置入口；重建 arm64 ksud 与 Manager APK。
+- **2026-12-20**：版本号固定为 `v3.3.2-corexsu`（32767）；内置自定义 android15-6.6 内核模块（包名 `io.github.corexsu` + CoreXSU 签名），Ghost Key 越狱后可将 CoreXSU 识别为管理器。
 
 ---
 
 ## ⬇️ 下载管理器
 
-- **CoreXSU 管理器 APK（debug，arm64）**：[下载](https://github.com/Awilern/CoreXSU/releases/download/v3.3.2-corexsu/CoreXSU-v3.3.2-debug.apk)
+- **CoreXSU 管理器 APK（debug，arm64）**：[下载](https://github.com/Awilern/CoreXSU/releases/download/v3.3.2-corexsu/CoreXSU-v3.3.2-debug.apk)（版本 `v3.3.2-corexsu`，versionCode `32767`）
 - 发布页：[v3.3.2-corexsu](https://github.com/Awilern/CoreXSU/releases/tag/v3.3.2-corexsu)
