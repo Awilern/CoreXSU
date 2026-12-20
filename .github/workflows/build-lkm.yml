@@ -18,6 +18,22 @@ on:
         default: ''
         type: string
   workflow_dispatch:
+    inputs:
+      package_name:
+        description: 'package name of manager'
+        required: false
+        default: ''
+        type: string
+      expected_size:
+        description: 'expected signature size (hex, e.g. 0x02e8)'
+        required: false
+        default: ''
+        type: string
+      expected_hash:
+        description: 'expected signature hash (SHA-256 of signing cert DER)'
+        required: false
+        default: ''
+        type: string
 jobs:
   build-lkm:
     strategy:
