@@ -9,7 +9,7 @@ CoreXSU keeps all the original KernelSU v3.3.2 capabilities and adds improvement
 - **Package name**: `io.github.corexsu` (can coexist with the official KernelSU manager)
 - **App name**: CoreXSU
 - **Baseline**: KernelSU v3.3.2
-- **Target platform**: arm64 / Android 15 (KMI android15-6.6)
+- **Target platform**: arm64, all 8 KMIs (android12-5.10 to android17-6.18, incl. android15-6.6)
 - **Current status**: only the Manager is modified; kernel and ksud stay the same as official v3.3.2
 
 ---
@@ -77,7 +77,7 @@ Output: `manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 
 ## ⚠️ Notes
 
-- The kernel package name `KSU_PACKAGE_NAME` is still official `me.weishu.kernelsu`, so this Manager can coexist with the official one — but the kernel does not recognize it as the manager. Full manager recognition requires changing the kernel package name and rebuilding the LKM.
+- The APK bundles custom kernel modules for all 8 KMIs (`userspace/ksud/bin/aarch64/*_kernelsu.ko`, package `io.github.corexsu` + CoreXSU signature, version 32767), so late-load jailbreak tools such as Ghost Key recognize CoreXSU as the manager; if you build the kernel yourself with the official `KSU_PACKAGE_NAME=me.weishu.kernelsu`, the kernel will not recognize CoreXSU and you need to change the package name and rebuild the LKM.
 - Built-in LSPosed needs Root and a Zygisk environment; the settings page opens without root, but the switch will ask for Root.
 - The custom background image is stored in app-private storage and is removed when the app is uninstalled.
 - Module config keys must match `^[a-zA-Z][a-zA-Z0-9._-]+$`, values are limited to 1MB, and each module can hold at most 32 entries (validated by ksud).
@@ -88,7 +88,7 @@ Output: `manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 ## 📋 Changelog
 
 - **2026-12-19**: Removed hide-trace page; added custom background, built-in LSPosed framework (ZygiskNext + LSPosed), module key-value config management, and a Home settings entry when not rooted; rebuilt arm64 ksud and the Manager APK.
-- **2026-12-20**: Version pinned to `v3.3.2-corexsu` (32767); bundled a custom android15-6.6 kernel module (package `io.github.corexsu` + CoreXSU signature) so Ghost Key jailbreak recognizes CoreXSU as the manager.
+- **2026-12-20**: Version pinned to `v3.3.2-corexsu` (32767); bundled custom kernel modules for all 8 KMIs (package `io.github.corexsu` + CoreXSU signature) so Ghost Key jailbreak recognizes CoreXSU as the manager.
 
 ---
 

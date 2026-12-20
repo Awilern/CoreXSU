@@ -9,7 +9,7 @@ CoreXSU 在保留 KernelSU v3.3.2 原有能力的基础上，针对**日常使�
 - **包名**：`io.github.corexsu`（可与官方 KernelSU 管理器共存）
 - **应用名**：CoreXSU
 - **基线版本**：KernelSU v3.3.2
-- **目标平台**：arm64 / Android 15（KMI android15-6.6）
+- **目标平台**：arm64，支持 8 个 KMI（android12-5.10 ~ android17-6.18，含 android15-6.6）
 - **当前状态**：仅修改了 Manager，内核与 ksud 与官方 v3.3.2 保持一致
 
 ---
@@ -77,7 +77,7 @@ cd manager
 
 ## ⚠️ 注意事项
 
-- 内核包名 `KSU_PACKAGE_NAME` 仍为官方 `me.weishu.kernelsu`，因此新包名的 Manager 可与官方 Manager 共存，但内核不会把它识别为 manager。如需完整管理器识别，需要修改内核包名并重新编译 LKM。
+- APK 内置了全部 8 个 KMI 的自定义内核模块（`userspace/ksud/bin/aarch64/*_kernelsu.ko`，包名 `io.github.corexsu` + CoreXSU 签名、版本 32767），Ghost Key 等走 late-load 的越狱工具加载后会识别 CoreXSU 为管理器；如果自行编译内核并沿用官方 `KSU_PACKAGE_NAME=me.weishu.kernelsu`，则内核不会识别 CoreXSU，需要改包名并重建 LKM。
 - 内置 LSPosed 需要 Root 与 Zygisk 环境；无 root 时设置页可打开，但开关会提示需要 Root。
 - 自定义背景图片保存在应用私有目录，卸载应用后会被清除。
 - 模块配置的键名需符合 `^[a-zA-Z][a-zA-Z0-9._-]+$`，值最长 1MB，每个模块最多 32 项（由 ksud 校验）。
@@ -96,7 +96,7 @@ cd manager
 ## 📋 更新记录
 
 - **2026-12-19**：移除隐藏与痕迹页面；新增自定义背景、内置 LSPosed 框架（ZygiskNext + LSPosed）、模块键值配置管理、首页无 root 设置入口；重建 arm64 ksud 与 Manager APK。
-- **2026-12-20**：版本号固定为 `v3.3.2-corexsu`（32767）；内置自定义 android15-6.6 内核模块（包名 `io.github.corexsu` + CoreXSU 签名），Ghost Key 越狱后可将 CoreXSU 识别为管理器。
+- **2026-12-20**：版本号固定为 `v3.3.2-corexsu`（32767）；内置全部 8 个 KMI 的自定义内核模块（包名 `io.github.corexsu` + CoreXSU 签名），Ghost Key 越狱后可识别 CoreXSU 为管理器。
 
 ---
 
