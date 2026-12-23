@@ -59,7 +59,7 @@ export PATH=$HOME/.cargo/bin:$PATH
 export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370
 export ANDROID_NDK_ROOT=$ANDROID_NDK_HOME
 export LIBCLANG_PATH=/usr/lib/llvm-18/lib
-cargo ndk -t arm64-v8a --platform 26 build --release -p ksud
+KSU_PACKAGE_NAME=io.github.corexsu cargo ndk -t arm64-v8a --platform 26 build --release -p ksud
 
 # 2. 放入 Manager 的 jniLibs
 cp target/aarch64-linux-android/release/ksud manager/app/src/main/jniLibs/arm64-v8a/libksud.so
@@ -71,7 +71,7 @@ cd manager
 
 产物：`manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 
-> 说明：本仓库当前只修改了 Manager；内核模块与 ksud 未做功能改动。重新编译的 ksud 使用 Android API 26 链接，以提供 `sigtimedwait` / `__system_property_read_callback` 等符号。
+> 说明：ksud 的默认管理器包名已改为 `io.github.corexsu`（`userspace/ksud/build.rs`，仍可用环境变量 `KSU_PACKAGE_NAME` 覆盖），并且在 `late-load` 加载内核模块后会 `am force-stop` 并重新启动 CoreXSU 管理器（失败时用 `monkey` 兜底），让新进程重新获得内核 `[ksu_driver]` fd。重新编译的 ksud 使用 Android API 26 链接，以提供 `sigtimedwait` / `__system_property_read_callback` 等符号。
 
 ---
 
@@ -97,6 +97,7 @@ cd manager
 
 - **2026-12-19**：移除隐藏与痕迹页面；新增自定义背景、内置 LSPosed 框架（ZygiskNext + LSPosed）、模块键值配置管理、首页无 root 设置入口；重建 arm64 ksud 与 Manager APK。
 - **2026-12-20**：版本号固定为 `v3.3.2-corexsu`（32767）；内置全部 8 个 KMI 的自定义内核模块（包名 `io.github.corexsu` + CoreXSU 签名），Ghost Key 越狱后可识别 CoreXSU 为管理器。
+- **2026-12-23**：修复 Ghost Key 越狱后管理器不显示 Root 的问题：ksud 默认包名改为 `io.github.corexsu`，`late-load` 后正确重启 CoreXSU 管理器以重新获取内核驱动 fd（失败时 `monkey` 兜底）。
 
 ---
 

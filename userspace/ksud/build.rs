@@ -233,8 +233,11 @@ fn main() {
             (0, "0.0.0".to_string())
         }
     };
+    // CoreXSU builds for io.github.corexsu by default; an explicit KSU_PACKAGE_NAME
+    // environment variable still wins (e.g. PR builds set me.weishu.kernelsu.pr).
+    println!("cargo:rerun-if-env-changed=KSU_PACKAGE_NAME");
     if env::var("KSU_PACKAGE_NAME").is_err() {
-        println!("cargo:rustc-env=KSU_PACKAGE_NAME=me.weishu.kernelsu");
+        println!("cargo:rustc-env=KSU_PACKAGE_NAME=io.github.corexsu");
     }
     println!("cargo:rustc-env=VERSION_CODE={code}");
     println!("cargo:rustc-env=VERSION_NAME={name}");

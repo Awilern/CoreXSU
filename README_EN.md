@@ -59,7 +59,7 @@ export PATH=$HOME/.cargo/bin:$PATH
 export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370
 export ANDROID_NDK_ROOT=$ANDROID_NDK_HOME
 export LIBCLANG_PATH=/usr/lib/llvm-18/lib
-cargo ndk -t arm64-v8a --platform 26 build --release -p ksud
+KSU_PACKAGE_NAME=io.github.corexsu cargo ndk -t arm64-v8a --platform 26 build --release -p ksud
 
 # 2. Put it into the Manager's jniLibs
 cp target/aarch64-linux-android/release/ksud manager/app/src/main/jniLibs/arm64-v8a/libksud.so
@@ -71,7 +71,7 @@ cd manager
 
 Output: `manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 
-> Note: only the Manager is modified in this repo; the kernel module and ksud have no functional changes. The rebuilt ksud links against Android API 26 so symbols such as `sigtimedwait` / `__system_property_read_callback` are available.
+> Note: ksud now defaults to the `io.github.corexsu` manager package name (`userspace/ksud/build.rs`; still overridable via the `KSU_PACKAGE_NAME` environment variable). After loading the kernel module, `late-load` force-stops and restarts the CoreXSU manager (with a `monkey` fallback) so the new process receives a fresh kernel `[ksu_driver]` fd. The rebuilt ksud links against Android API 26 so symbols such as `sigtimedwait` / `__system_property_read_callback` are available.
 
 ---
 
@@ -89,6 +89,7 @@ Output: `manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 
 - **2026-12-19**: Removed hide-trace page; added custom background, built-in LSPosed framework (ZygiskNext + LSPosed), module key-value config management, and a Home settings entry when not rooted; rebuilt arm64 ksud and the Manager APK.
 - **2026-12-20**: Version pinned to `v3.3.2-corexsu` (32767); bundled custom kernel modules for all 8 KMIs (package `io.github.corexsu` + CoreXSU signature) so Ghost Key jailbreak recognizes CoreXSU as the manager.
+- **2026-12-23**: Fixed CoreXSU not showing root after Ghost Key jailbreak: ksud now defaults to package `io.github.corexsu`, and `late-load` restarts the CoreXSU manager (with `monkey` fallback) so it receives a fresh kernel driver fd.
 
 ---
 

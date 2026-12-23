@@ -137,18 +137,48 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
     // 13. Execute boot-completed stage scripts (non-blocking)
     init_event::run_stage("boot-completed", ScriptWait::NoWait);
 
-    // 14. Restart Manager so it gets a fresh ksu fd from the newly loaded kernel module
-    info!("Restarting KernelSU Manager {package_name}...");
-    let _ = Command::new("am")
-        .args(["force-stop", package_name])
-        .status();
-    let _ = Command::new("am")
-        .args([
-            "start",
-            "-n",
-            &format!("{package_name}/me.weishu.kernelsu.ui.MainActivity"),
-        ])
-        .status();
+    // 14. Restart Manager so it gets a fresh ksu fd from the newly loaded kernel module.
+    // The kernel only installs the [ksu_driver] fd for the manager UID during setresuid(),
+    // so an already-running manager process must be replaced, not just refreshed.
+    restart_manager(package_name);
 
     Ok(())
+}
+
+fn restart_manager(package_name: &str) {
+    const ACTIVITY: &str = "me.weishu.kernelsu.ui.MainActivity";
+    info!("Restarting KernelSU Manager {package_name}...");
+
+    let am = "/system/bin/am";
+    let force_stop = Command::new(am)
+        .args(["force-stop", package_name])
+        .status();
+    if let Ok(status) = force_stop {
+        info!("am force-stop {package_name}: {status}");
+    } else {
+        warn!("failed to run am force-stop {package_name}: {force_stop:?}");
+    }
+
+    // Wait a moment so the old process is actually dead before starting the new one.
+    std::thread::sleep(std::time::Duration::from_millis(500));
+
+    let component = format!("{package_name}/{ACTIVITY}");
+    let start = Command::new(am)
+        .args(["start", "-n", &component])
+        .status();
+    match start {
+        Ok(status) if status.success() => {
+            info!("am start {component}: {status}");
+        }
+        other => {
+            warn!("am start {component} failed: {other:?}; trying monkey fallback");
+            let monkey = Command::new("/system/bin/monkey")
+                .args(["-p", package_name, "-c", "android.intent.category.LAUNCHER", "1"])
+                .status();
+            match monkey {
+                Ok(status) => info!("monkey start {package_name}: {status}"),
+                Err(e) => warn!("monkey start {package_name} failed: {e:?}"),
+            }
+        }
+    }
 }
