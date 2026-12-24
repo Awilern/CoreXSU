@@ -4,20 +4,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
 import me.weishu.kernelsu.data.model.AppInfo
+import me.weishu.kernelsu.data.model.AppSortConfig
+import me.weishu.kernelsu.data.model.GroupedApps
 import me.weishu.kernelsu.ui.component.SearchStatus
-import me.weishu.kernelsu.ui.viewmodel.AppSortConfig
-
-@Immutable
-data class GroupedApps(
-    val uid: Int,
-    val apps: List<AppInfo>,
-    val primary: AppInfo,
-    val anyAllowSu: Boolean,
-    val anyCustom: Boolean,
-    val shouldUmount: Boolean,
-    val ownerName: String? = null,
-    val matchedIdentifiers: Set<String> = emptySet(),
-)
 
 @Stable
 data class SuperUserUiState(

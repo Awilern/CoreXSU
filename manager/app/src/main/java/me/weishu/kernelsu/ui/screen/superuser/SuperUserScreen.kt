@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.screen.superuser
 
+import me.weishu.kernelsu.data.model.GroupedApps
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue

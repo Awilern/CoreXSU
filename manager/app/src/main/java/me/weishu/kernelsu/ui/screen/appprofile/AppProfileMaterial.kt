@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.screen.appprofile
 
+import me.weishu.kernelsu.data.model.AppInfo
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.expandVertically
@@ -72,8 +74,7 @@ import me.weishu.kernelsu.ui.component.profile.AppProfileConfig
 import me.weishu.kernelsu.ui.component.profile.RootProfileConfig
 import me.weishu.kernelsu.ui.component.profile.TemplateConfig
 import me.weishu.kernelsu.ui.component.statustag.StatusTag
-import me.weishu.kernelsu.ui.util.ownerNameForUid
-import me.weishu.kernelsu.ui.viewmodel.SuperUserViewModel
+import me.weishu.kernelsu.data.superuser.ownerNameForUid
 
 /**
  * @author weishu
@@ -154,7 +155,7 @@ private fun AppProfileInner(
     profile: Natives.Profile,
     isUidGroup: Boolean = false,
     isSpecialApp: Boolean = false,
-    affectedApps: List<SuperUserViewModel.AppInfo> = emptyList(),
+    affectedApps: List<AppInfo> = emptyList(),
     onViewTemplate: (id: String) -> Unit = {},
     onManageTemplate: () -> Unit = {},
     onProfileChange: (Natives.Profile) -> Unit,
@@ -304,7 +305,7 @@ private fun AppProfileInner(
                     }
                 }
                 if (isUidGroup) {
-                    val appItems = affectedApps.map<SuperUserViewModel.AppInfo, @Composable () -> Unit> { app ->
+                    val appItems = affectedApps.map<AppInfo, @Composable () -> Unit> { app ->
                         {
                             SegmentedListItem(
                                 headlineContent = { Text(app.label) },

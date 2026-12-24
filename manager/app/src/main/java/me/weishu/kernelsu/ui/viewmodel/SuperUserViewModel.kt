@@ -4,12 +4,8 @@ import android.content.pm.ApplicationInfo
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,112 +19,27 @@ import me.weishu.kernelsu.data.repository.SettingsRepository
 import me.weishu.kernelsu.data.repository.SettingsRepositoryImpl
 import me.weishu.kernelsu.data.repository.SuperUserRepository
 import me.weishu.kernelsu.data.repository.SuperUserRepositoryImpl
+import me.weishu.kernelsu.data.model.AppInfo
+import me.weishu.kernelsu.data.model.AppSortConfig
+import me.weishu.kernelsu.data.model.AppSortType
+import me.weishu.kernelsu.data.model.GroupedApps
+import me.weishu.kernelsu.data.model.buildRecentlyInstalledGroups
+import me.weishu.kernelsu.data.repository.AppCatalog
 import me.weishu.kernelsu.ksuApp
 import me.weishu.kernelsu.ui.component.SearchStatus
-import me.weishu.kernelsu.ui.screen.superuser.GroupedApps
 import me.weishu.kernelsu.ui.screen.superuser.SuperUserUiState
 import me.weishu.kernelsu.ui.util.PinyinUtil
-import me.weishu.kernelsu.ui.util.ownerNameForUid
-import me.weishu.kernelsu.ui.util.pickPrimary
+import me.weishu.kernelsu.data.superuser.buildCachedGroups
+import me.weishu.kernelsu.data.superuser.buildGroups
+import me.weishu.kernelsu.data.superuser.ownerNameForUid
 import java.text.Collator
 import java.util.Locale
-
-internal const val RECENTLY_INSTALLED_WINDOW_MILLIS = 60 * 60 * 1000L
-
-enum class AppSortType {
-    NAME, PACKAGE_NAME, INSTALL_TIME, UPDATE_TIME;
-
-    companion object {
-        fun fromOrdinal(ordinal: Int): AppSortType =
-            entries.getOrElse(ordinal) { NAME }
-    }
-}
-
-data class AppSortConfig(
-    val sortType: AppSortType = AppSortType.NAME,
-    val reversed: Boolean = false,
-) {
-    fun toInt(): Int = sortType.ordinal * 2 + if (reversed) 1 else 0
-
-    fun withType(type: AppSortType): AppSortConfig = copy(sortType = type)
-    fun toggleReversed(): AppSortConfig = copy(reversed = !reversed)
-
-    companion object {
-        fun fromInt(value: Int): AppSortConfig = AppSortConfig(
-            sortType = AppSortType.fromOrdinal(value / 2),
-            reversed = value % 2 != 0,
-        )
-    }
-}
-
-internal fun buildRecentlyInstalledGroups(
-    groups: List<GroupedApps>,
-    nowMillis: Long = System.currentTimeMillis(),
-): List<GroupedApps> {
-    val cutoffMillis = nowMillis - RECENTLY_INSTALLED_WINDOW_MILLIS
-    val collator = Collator.getInstance(Locale.getDefault())
-
-    return groups.mapNotNull { group ->
-        val latestInstallTime = group.apps.maxOfOrNull { it.packageInfo.firstInstallTime } ?: return@mapNotNull null
-        if (latestInstallTime < cutoffMillis) {
-            null
-        } else {
-            group to latestInstallTime
-        }
-    }.sortedWith(
-        compareByDescending<Pair<GroupedApps, Long>> { it.second }
-            .thenBy(collator) { it.first.primary.label }
-    ).map { it.first }
-}
 
 class SuperUserViewModel(
     private val repo: SuperUserRepository = SuperUserRepositoryImpl(),
     private val settingsRepo: SettingsRepository = SettingsRepositoryImpl()
 ) : ViewModel() {
 
-    companion object {
-        private const val TAG = "SuperUserViewModel"
-
-        private val appsLock = Any()
-        private var cachedApps: List<AppInfo> = emptyList()
-        private var cachedUserIds: List<Int> = emptyList()
-        private var appListScan: Deferred<Result<Pair<List<AppInfo>, List<Int>>>>? = null
-        private val scanScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-        private val groupedAppsLock = Any()
-        private var cachedGroupedApps: List<GroupedApps> = emptyList()
-
-        val apps: List<AppInfo>
-            get() = synchronized(appsLock) { cachedApps }
-
-        // Callers join a scan in flight instead of starting a parallel one. useCache = false
-        // still rescans when none is running, so a fresh screen sees newly installed apps.
-        suspend fun loadApps(
-            useCache: Boolean,
-            repo: SuperUserRepository = SuperUserRepositoryImpl(),
-        ): Result<Pair<List<AppInfo>, List<Int>>> {
-            val scan = synchronized(appsLock) {
-                if (useCache && cachedApps.isNotEmpty()) return Result.success(cachedApps to cachedUserIds)
-                appListScan?.takeIf { it.isActive } ?: scanScope.async {
-                    repo.getAppList()
-                        .onSuccess { (apps, ids) ->
-                            synchronized(appsLock) {
-                                cachedApps = apps
-                                cachedUserIds = ids
-                            }
-                        }
-                        .onFailure { Log.e(TAG, "loadApps failed", it) }
-                }.also { appListScan = it }
-            }
-            return scan.await()
-        }
-
-        @JvmStatic
-        fun getGroupedApp(uid: Int): GroupedApps? {
-            return synchronized(groupedAppsLock) { cachedGroupedApps.find { it.uid == uid } }
-        }
-    }
-
-    typealias AppInfo = me.weishu.kernelsu.data.model.AppInfo
 
     private val _uiState = MutableStateFlow(SuperUserUiState())
     val uiState: StateFlow<SuperUserUiState> = _uiState.asStateFlow()
@@ -171,7 +82,7 @@ class SuperUserViewModel(
     private fun refilterVisibleApps(): Job = viewModelScope.launch {
         // Re-filter when a filter setting changes
         val grouped = withContext(Dispatchers.IO) {
-            buildGroups(filterApps(apps))
+            buildGroups(filterApps(AppCatalog.apps))
         }
         updateVisibleApps(grouped)
     }
@@ -257,12 +168,6 @@ class SuperUserViewModel(
         }
     }
 
-    private fun updateCachedGroupedApps(grouped: List<GroupedApps>) {
-        synchronized(groupedAppsLock) {
-            cachedGroupedApps = grouped
-        }
-    }
-
     private suspend fun updateVisibleApps(grouped: List<GroupedApps>, resort: Boolean = true) {
         val sortConfig = _uiState.value.sortConfig
         val searchText = _uiState.value.searchStatus.searchText
@@ -301,40 +206,6 @@ class SuperUserViewModel(
         }
     }
 
-    private fun buildCachedGroups(apps: List<AppInfo>): List<GroupedApps> {
-        return buildGroups(apps.filter { it.packageName != ksuApp.packageName })
-    }
-
-    private fun buildGroups(
-        apps: List<AppInfo>,
-        umount: (Int) -> Boolean = { Natives.uidShouldUmount(it) },
-    ): List<GroupedApps> {
-        val collator = Collator.getInstance(Locale.getDefault())
-        val comparator = compareBy<AppInfo> {
-            when {
-                it.allowSu -> 0
-                it.hasCustomProfile -> 1
-                else -> 2
-            }
-        }.thenBy(collator) { it.label }
-        return apps.groupBy { it.uid }.map { (uid, list) ->
-            val sorted = list.sortedWith(comparator)
-            val primary = pickPrimary(sorted)
-            val shouldUmount = umount(uid)
-            val ownerName = if (sorted.size > 1) ownerNameForUid(uid, sorted) else null
-
-            GroupedApps(
-                uid = uid,
-                apps = sorted,
-                primary = primary,
-                anyAllowSu = sorted.any { it.allowSu },
-                anyCustom = sorted.any { it.hasCustomProfile },
-                shouldUmount = shouldUmount,
-                ownerName = ownerName
-            )
-        }
-    }
-
     private fun groupRank(group: GroupedApps): Int = when {
         group.anyAllowSu -> 0
         group.anyCustom -> 1
@@ -363,14 +234,14 @@ class SuperUserViewModel(
         refreshMutex.withLock {
             _uiState.update { it.copy(isRefreshing = true, error = null) }
 
-            loadApps(useCache = false, repo = repo).onSuccess { (newApps, ids) ->
+            AppCatalog.loadApps(useCache = false, repo = repo).onSuccess { (newApps, ids) ->
                 val (cachedGroups, grouped) = withContext(Dispatchers.IO) {
                     val cached = buildCachedGroups(newApps)
                     val umountByUid = cached.associate { it.uid to it.shouldUmount }
                     cached to buildGroups(filterApps(newApps)) { umountByUid[it] ?: Natives.uidShouldUmount(it) }
                 }
 
-                updateCachedGroupedApps(cachedGroups)
+                AppCatalog.setGroupedApps(cachedGroups)
                 updateVisibleApps(grouped)
                 _uiState.update { it.copy(userIds = ids, isRefreshing = false, hasLoaded = true) }
             }.onFailure { e ->
@@ -389,12 +260,12 @@ class SuperUserViewModel(
 
     private suspend fun refreshAppList(resort: Boolean = true) {
         refreshMutex.withLock {
-            val currentApps = synchronized(appsLock) { cachedApps }
+            val currentApps = AppCatalog.apps
             if (currentApps.isEmpty()) return
 
             repo.refreshProfiles(currentApps).onSuccess { updatedApps ->
                 // Update cache for static method
-                synchronized(appsLock) { cachedApps = updatedApps }
+                AppCatalog.updateApps(updatedApps)
 
                 val (cachedGroups, grouped) = withContext(Dispatchers.IO) {
                     val cached = buildCachedGroups(updatedApps)
@@ -412,7 +283,7 @@ class SuperUserViewModel(
                     }
                     cached to result
                 }
-                updateCachedGroupedApps(cachedGroups)
+                AppCatalog.setGroupedApps(cachedGroups)
 
                 updateVisibleApps(grouped, resort = resort)
                 _uiState.update { it.copy(isRefreshing = false) }

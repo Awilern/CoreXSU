@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.screen.appprofile
 
+import me.weishu.kernelsu.data.repository.AppCatalog
+
 import android.widget.Toast
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -40,7 +42,7 @@ fun AppProfileScreen(uid: Int) {
     val viewModel: SuperUserViewModel = viewModel()
     val appGroupState = remember(uid) {
         derivedStateOf {
-            viewModel.uiState.value.groupedApps.find { it.uid == uid } ?: SuperUserViewModel.getGroupedApp(uid)
+            viewModel.uiState.value.groupedApps.find { it.uid == uid } ?: AppCatalog.getGroupedApp(uid)
         }
     }
     val appGroup = appGroupState.value

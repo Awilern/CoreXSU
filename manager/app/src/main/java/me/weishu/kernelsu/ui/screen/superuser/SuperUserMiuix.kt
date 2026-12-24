@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.screen.superuser
 
+import me.weishu.kernelsu.data.model.GroupedApps
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -62,13 +64,13 @@ import me.weishu.kernelsu.ui.theme.LocalEnableBlur
 import me.weishu.kernelsu.ui.theme.isInDarkTheme
 import me.weishu.kernelsu.ui.util.horizontalOnly
 import me.weishu.kernelsu.ui.util.overScrollTopAppBar
-import me.weishu.kernelsu.ui.util.ownerNameForUid
+import me.weishu.kernelsu.data.superuser.ownerNameForUid
 import me.weishu.kernelsu.ui.util.rememberBlurBackdrop
 import me.weishu.kernelsu.ui.util.rememberTopBarOverlap
 import me.weishu.kernelsu.ui.util.shouldShowSplitPane
 import me.weishu.kernelsu.ui.util.verticalOnly
 import me.weishu.kernelsu.ui.util.withContentPadding
-import me.weishu.kernelsu.ui.viewmodel.AppSortType
+import me.weishu.kernelsu.data.model.AppSortType
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.HorizontalDivider

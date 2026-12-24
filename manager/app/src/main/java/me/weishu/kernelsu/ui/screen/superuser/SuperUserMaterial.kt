@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.screen.superuser
 
+import me.weishu.kernelsu.data.model.GroupedApps
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -71,8 +73,8 @@ import me.weishu.kernelsu.ui.component.material.SegmentedColumn
 import me.weishu.kernelsu.ui.component.material.SegmentedItem
 import me.weishu.kernelsu.ui.component.material.SegmentedListItem
 import me.weishu.kernelsu.ui.component.statustag.StatusTag
-import me.weishu.kernelsu.ui.util.ownerNameForUid
-import me.weishu.kernelsu.ui.viewmodel.AppSortType
+import me.weishu.kernelsu.data.superuser.ownerNameForUid
+import me.weishu.kernelsu.data.model.AppSortType
 
 @Composable
 fun SuperUserPagerMaterial(

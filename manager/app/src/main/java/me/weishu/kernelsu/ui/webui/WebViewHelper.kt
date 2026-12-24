@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.webui
 
+import me.weishu.kernelsu.data.repository.AppCatalog
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
@@ -27,7 +29,6 @@ import me.weishu.kernelsu.data.repository.ModuleRepositoryImpl
 import me.weishu.kernelsu.ui.util.AppIconCache
 import me.weishu.kernelsu.core.ksu.createRootShell
 import me.weishu.kernelsu.ui.util.withMainUserUid
-import me.weishu.kernelsu.ui.viewmodel.SuperUserViewModel
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -42,7 +43,7 @@ private fun loadDownloadJs(context: Context): String {
 }
 
 internal fun webUIApps(): List<AppInfo> = runBlocking {
-    SuperUserViewModel.loadApps(useCache = true).getOrNull()?.first.orEmpty()
+    AppCatalog.loadApps(useCache = true).getOrNull()?.first.orEmpty()
 }
 
 fun Activity.setTaskDescription(label: String) {

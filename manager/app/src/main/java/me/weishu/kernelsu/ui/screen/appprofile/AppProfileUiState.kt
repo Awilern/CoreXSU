@@ -2,7 +2,7 @@ package me.weishu.kernelsu.ui.screen.appprofile
 
 import androidx.compose.runtime.Immutable
 import me.weishu.kernelsu.Natives
-import me.weishu.kernelsu.ui.screen.superuser.GroupedApps
+import me.weishu.kernelsu.data.model.GroupedApps
 
 @Immutable
 data class AppProfileUiState(
