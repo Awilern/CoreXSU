@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.screen.modulerepo
 
+import me.weishu.kernelsu.data.model.RepoSort
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri

@@ -103,10 +103,10 @@ import me.weishu.kernelsu.ui.theme.LocalEnableBlur
 import me.weishu.kernelsu.ui.theme.LocalModuleDescriptionMaxLines
 import me.weishu.kernelsu.ui.theme.isInDarkTheme
 import me.weishu.kernelsu.ui.util.LocalPageBackdrop
-import me.weishu.kernelsu.ui.util.getFileName
+import me.weishu.kernelsu.core.ksu.getFileName
 import me.weishu.kernelsu.ui.util.horizontalOnly
 import me.weishu.kernelsu.ui.util.overScrollTopAppBar
-import me.weishu.kernelsu.ui.util.reboot
+import me.weishu.kernelsu.core.ksu.reboot
 import me.weishu.kernelsu.ui.util.rememberBlurBackdrop
 import me.weishu.kernelsu.ui.util.rememberTopBarOverlap
 import me.weishu.kernelsu.ui.util.shouldShowSplitPane

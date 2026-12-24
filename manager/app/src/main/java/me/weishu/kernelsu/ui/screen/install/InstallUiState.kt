@@ -1,7 +1,7 @@
 package me.weishu.kernelsu.ui.screen.install
 
 import androidx.compose.runtime.Immutable
-import me.weishu.kernelsu.ui.util.LkmSelection
+import me.weishu.kernelsu.core.ksu.LkmSelection
 
 @Immutable
 internal data class InstallUiState(

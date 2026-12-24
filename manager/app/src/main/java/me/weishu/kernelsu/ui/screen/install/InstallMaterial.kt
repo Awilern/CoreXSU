@@ -47,7 +47,7 @@ import me.weishu.kernelsu.ui.component.material.SegmentedRadioItem
 import me.weishu.kernelsu.ui.component.material.SnackBarHost
 import me.weishu.kernelsu.ui.component.material.TopBarBackButton
 import me.weishu.kernelsu.ui.component.material.expressiveTopAppBarColors
-import me.weishu.kernelsu.ui.util.LkmSelection
+import me.weishu.kernelsu.core.ksu.LkmSelection
 
 /**
  * @author weishu

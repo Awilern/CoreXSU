@@ -1,4 +1,4 @@
-package me.weishu.kernelsu.data.registry
+package me.weishu.kernelsu.core.io
 
 import java.io.File
 import java.io.FileOutputStream

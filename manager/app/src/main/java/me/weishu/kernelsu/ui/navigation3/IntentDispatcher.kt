@@ -26,7 +26,7 @@ import me.weishu.kernelsu.ui.component.dialog.rememberConfirmDialog
 import me.weishu.kernelsu.ui.screen.flash.FlashIt
 import me.weishu.kernelsu.ui.screen.scriptrun.ScriptRunArg
 import me.weishu.kernelsu.ui.util.DownloadService
-import me.weishu.kernelsu.ui.util.getFileName
+import me.weishu.kernelsu.core.ksu.getFileName
 import me.weishu.kernelsu.ui.webui.WebUIActivity
 
 private const val SCHEME_KSU = "ksu"

@@ -14,12 +14,12 @@ import me.weishu.kernelsu.ksuApp
 import me.weishu.kernelsu.ui.screen.moduleconfig.ModuleConfigActions
 import me.weishu.kernelsu.ui.screen.moduleconfig.ModuleConfigEditState
 import me.weishu.kernelsu.ui.screen.moduleconfig.ModuleConfigUiState
-import me.weishu.kernelsu.ui.util.clearModuleConfig
-import me.weishu.kernelsu.ui.util.deleteModuleConfig
-import me.weishu.kernelsu.ui.util.getModuleConfigEntries
-import me.weishu.kernelsu.ui.util.rootAvailable
-import me.weishu.kernelsu.ui.util.setModuleConfig
-import me.weishu.kernelsu.ui.util.toggleModule
+import me.weishu.kernelsu.core.ksu.clearModuleConfig
+import me.weishu.kernelsu.core.ksu.deleteModuleConfig
+import me.weishu.kernelsu.core.ksu.getModuleConfigEntries
+import me.weishu.kernelsu.core.ksu.rootAvailable
+import me.weishu.kernelsu.core.ksu.setModuleConfig
+import me.weishu.kernelsu.core.ksu.toggleModule
 
 class ModuleConfigViewModel(
     private val moduleId: String,

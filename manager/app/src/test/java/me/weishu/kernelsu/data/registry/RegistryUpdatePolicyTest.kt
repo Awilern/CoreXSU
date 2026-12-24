@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.data.registry
 
+import me.weishu.kernelsu.core.io.ExpectedFile
+
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

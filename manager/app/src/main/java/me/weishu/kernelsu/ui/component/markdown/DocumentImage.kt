@@ -56,7 +56,7 @@ import me.weishu.kernelsu.ui.UiMode
 import me.weishu.kernelsu.ui.component.svg.SvgInput
 import me.weishu.kernelsu.ui.component.svg.renderSvg
 import me.weishu.kernelsu.ui.theme.isInDarkTheme
-import me.weishu.kernelsu.ui.util.readBody
+import me.weishu.kernelsu.core.net.readBody
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request

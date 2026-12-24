@@ -17,8 +17,8 @@ import androidx.compose.ui.unit.dp
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.component.material.SegmentedColumn
 import me.weishu.kernelsu.ui.component.material.SegmentedRadioItem
-import me.weishu.kernelsu.ui.util.getCurrentKmi
-import me.weishu.kernelsu.ui.util.getSupportedKmis
+import me.weishu.kernelsu.core.ksu.getCurrentKmi
+import me.weishu.kernelsu.core.ksu.getSupportedKmis
 
 @Composable
 fun ChooseKmiDialogMaterial(

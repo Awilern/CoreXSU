@@ -1,4 +1,4 @@
-package me.weishu.kernelsu.ui
+package me.weishu.kernelsu.core.ksu
 
 import android.content.Intent
 import android.content.pm.PackageInfo

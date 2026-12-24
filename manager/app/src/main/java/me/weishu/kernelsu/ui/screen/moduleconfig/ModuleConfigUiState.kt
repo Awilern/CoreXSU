@@ -1,7 +1,7 @@
 package me.weishu.kernelsu.ui.screen.moduleconfig
 
 import androidx.compose.runtime.Immutable
-import me.weishu.kernelsu.ui.util.ModuleConfigEntry
+import me.weishu.kernelsu.core.ksu.ModuleConfigEntry
 
 /** Editing target of the module config dialog: [isNew] means adding a brand-new key. */
 @Immutable

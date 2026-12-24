@@ -5,7 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import kotlinx.coroutines.delay
-import me.weishu.kernelsu.ui.util.isSepolicyValid
+import me.weishu.kernelsu.core.ksu.isSepolicyValid
 
 internal val SELinuxDomainRegex = Regex("^[a-z_]+:[a-z0-9_]+:[a-z0-9_]+(:[a-z0-9_]+)?$")
 

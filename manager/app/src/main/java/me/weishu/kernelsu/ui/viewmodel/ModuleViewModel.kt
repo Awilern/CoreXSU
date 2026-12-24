@@ -44,15 +44,15 @@ import me.weishu.kernelsu.ui.screen.module.ModuleConfirmRequest
 import me.weishu.kernelsu.ui.screen.module.ModuleEffect
 import me.weishu.kernelsu.ui.screen.module.ModuleUiState
 import me.weishu.kernelsu.ui.util.PinyinUtil
-import me.weishu.kernelsu.ui.util.hasMagisk
-import me.weishu.kernelsu.ui.util.readBody
+import me.weishu.kernelsu.core.ksu.hasMagisk
+import me.weishu.kernelsu.core.net.readBody
 import okhttp3.Request
 import java.text.Collator
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
-import me.weishu.kernelsu.ui.util.toggleModule as toggleModuleUtil
-import me.weishu.kernelsu.ui.util.undoUninstallModule as undoUninstallModuleUtil
-import me.weishu.kernelsu.ui.util.uninstallModule as uninstallModuleUtil
+import me.weishu.kernelsu.core.ksu.toggleModule as toggleModuleUtil
+import me.weishu.kernelsu.core.ksu.undoUninstallModule as undoUninstallModuleUtil
+import me.weishu.kernelsu.core.ksu.uninstallModule as uninstallModuleUtil
 
 class ModuleViewModel(
     private val repo: ModuleRepository = ModuleRepositoryImpl(),

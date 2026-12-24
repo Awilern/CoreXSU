@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.screen.home
 
+import me.weishu.kernelsu.core.ksu.isFullFeatured
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -177,7 +179,7 @@ fun HomePagerMiuix(
                             onOpenUrl = actions.onOpenUrl,
                             modifier = Modifier.fillMaxWidth(),
                         )
-                        if (!Natives.isFullFeatured()) {
+                        if (!isFullFeatured()) {
                             Card(modifier = Modifier.fillMaxWidth()) {
                                 ArrowPreference(
                                     title = stringResource(R.string.home_open_settings),
@@ -188,7 +190,7 @@ fun HomePagerMiuix(
                         }
                         Spacer(
                             Modifier.height(
-                                bottomInnerPadding + if (!Natives.isFullFeatured())
+                                bottomInnerPadding + if (!isFullFeatured())
                                     WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() else 0.dp
                             )
                         )

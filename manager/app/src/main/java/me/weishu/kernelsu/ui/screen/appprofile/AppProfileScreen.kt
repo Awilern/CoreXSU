@@ -22,11 +22,11 @@ import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
 import me.weishu.kernelsu.ui.navigation3.LocalNavigator
 import me.weishu.kernelsu.ui.navigation3.Route
-import me.weishu.kernelsu.ui.util.forceStopApp
-import me.weishu.kernelsu.ui.util.getSepolicy
-import me.weishu.kernelsu.ui.util.launchApp
-import me.weishu.kernelsu.ui.util.restartApp
-import me.weishu.kernelsu.ui.util.setSepolicy
+import me.weishu.kernelsu.core.ksu.forceStopApp
+import me.weishu.kernelsu.core.ksu.getSepolicy
+import me.weishu.kernelsu.core.ksu.launchApp
+import me.weishu.kernelsu.core.ksu.restartApp
+import me.weishu.kernelsu.core.ksu.setSepolicy
 import me.weishu.kernelsu.ui.viewmodel.SuperUserViewModel
 import me.weishu.kernelsu.ui.viewmodel.getTemplateInfoById
 

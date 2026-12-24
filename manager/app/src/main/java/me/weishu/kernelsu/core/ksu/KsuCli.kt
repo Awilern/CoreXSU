@@ -1,4 +1,4 @@
-package me.weishu.kernelsu.ui.util
+package me.weishu.kernelsu.core.ksu
 
 import android.content.ContentResolver
 import android.content.Context
@@ -22,9 +22,9 @@ import me.weishu.kernelsu.core.tasks.BootKernelVersion
 import me.weishu.kernelsu.core.tasks.ExtractImage
 import me.weishu.kernelsu.core.tasks.ProbeResult
 import me.weishu.kernelsu.core.utils.DataSourceChannel
-import me.weishu.kernelsu.data.registry.DownloadVerificationException
-import me.weishu.kernelsu.data.registry.RegistryDownloadStore
-import me.weishu.kernelsu.data.registry.copyForInstall
+import me.weishu.kernelsu.core.io.DownloadVerificationException
+import me.weishu.kernelsu.core.io.RegistryDownloadStore
+import me.weishu.kernelsu.core.io.copyForInstall
 import me.weishu.kernelsu.ksuApp
 import okhttp3.OkHttpClient
 import org.json.JSONArray

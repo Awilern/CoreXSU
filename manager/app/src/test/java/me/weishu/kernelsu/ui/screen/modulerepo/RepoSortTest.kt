@@ -2,6 +2,7 @@ package me.weishu.kernelsu.ui.screen.modulerepo
 
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.data.model.RepoModule
+import me.weishu.kernelsu.data.model.RepoSort
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

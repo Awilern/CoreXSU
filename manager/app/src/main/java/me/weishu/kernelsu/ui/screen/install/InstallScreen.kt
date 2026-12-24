@@ -32,14 +32,14 @@ import me.weishu.kernelsu.ui.component.dialog.rememberLoadingDialog
 import me.weishu.kernelsu.ui.navigation3.LocalNavigator
 import me.weishu.kernelsu.ui.navigation3.Route
 import me.weishu.kernelsu.ui.screen.flash.FlashIt
-import me.weishu.kernelsu.ui.util.LkmSelection
-import me.weishu.kernelsu.ui.util.getAvailablePartitions
-import me.weishu.kernelsu.ui.util.getCurrentKmi
-import me.weishu.kernelsu.ui.util.getDefaultPartition
-import me.weishu.kernelsu.ui.util.getSlotSuffix
-import me.weishu.kernelsu.ui.util.isAbDevice
-import me.weishu.kernelsu.ui.util.probeRemoteBootPartitions
-import me.weishu.kernelsu.ui.util.rootAvailable
+import me.weishu.kernelsu.core.ksu.LkmSelection
+import me.weishu.kernelsu.core.ksu.getAvailablePartitions
+import me.weishu.kernelsu.core.ksu.getCurrentKmi
+import me.weishu.kernelsu.core.ksu.getDefaultPartition
+import me.weishu.kernelsu.core.ksu.getSlotSuffix
+import me.weishu.kernelsu.core.ksu.isAbDevice
+import me.weishu.kernelsu.core.ksu.probeRemoteBootPartitions
+import me.weishu.kernelsu.core.ksu.rootAvailable
 import top.yukonga.miuix.kmp.basic.SnackbarHostState as MiuixSnackbarHostState
 
 @Composable

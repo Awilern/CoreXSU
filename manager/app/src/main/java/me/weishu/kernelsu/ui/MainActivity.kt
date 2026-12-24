@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui
 
+import me.weishu.kernelsu.core.ksu.isFullFeatured
+
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
@@ -111,8 +113,8 @@ import me.weishu.kernelsu.ui.theme.LocalModuleDescriptionMaxLines
 import me.weishu.kernelsu.ui.util.CustomBackgroundLayer
 import me.weishu.kernelsu.ui.util.LocalHasCustomBackground
 import me.weishu.kernelsu.ui.util.LocalPageBackdrop
-import me.weishu.kernelsu.ui.util.getSuperuserCount
-import me.weishu.kernelsu.ui.util.install
+import me.weishu.kernelsu.core.ksu.getSuperuserCount
+import me.weishu.kernelsu.core.ksu.install
 import me.weishu.kernelsu.ui.util.rememberBlurBackdrop
 import me.weishu.kernelsu.ui.util.rememberContentReady
 import me.weishu.kernelsu.ui.viewmodel.MainActivityViewModel
@@ -371,7 +373,7 @@ fun MainScreen(
     val enableFloatingBottomBar = LocalEnableFloatingBottomBar.current
     val useNavigationRail = useNavigationRail(enableFloatingBottomBar)
     val uiMode = LocalUiMode.current
-    val isFullFeatured = Natives.isFullFeatured()
+    val isFullFeatured = isFullFeatured()
     val glassRailState = if (useNavigationRail && uiMode == UiMode.Miuix && isFullFeatured) {
         rememberMiuixNavigationRailState()
     } else {

@@ -16,7 +16,7 @@ import me.weishu.kernelsu.toRootProfileFlags
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
 import me.weishu.kernelsu.ui.navigation3.LocalNavigator
-import me.weishu.kernelsu.ui.util.deleteAppProfileTemplate
+import me.weishu.kernelsu.core.ksu.deleteAppProfileTemplate
 import me.weishu.kernelsu.ui.viewmodel.TemplateViewModel
 
 @Composable

@@ -18,8 +18,8 @@ import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.component.material.SegmentedColumn
 import me.weishu.kernelsu.ui.component.material.SegmentedListItem
 import me.weishu.kernelsu.ui.component.profile.dialogs.SingleSelectDialog
-import me.weishu.kernelsu.ui.util.listAppProfileTemplates
-import me.weishu.kernelsu.ui.util.setSepolicy
+import me.weishu.kernelsu.core.ksu.listAppProfileTemplates
+import me.weishu.kernelsu.core.ksu.setSepolicy
 import me.weishu.kernelsu.ui.viewmodel.getTemplateInfoById
 
 private data class TemplateOption(

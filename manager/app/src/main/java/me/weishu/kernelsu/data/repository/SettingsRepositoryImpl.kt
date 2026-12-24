@@ -10,13 +10,11 @@ import com.topjohnwu.superuser.ShellUtils
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.ksuApp
 import me.weishu.kernelsu.magica.BootCompletedReceiver
-import me.weishu.kernelsu.ui.UiMode
-import me.weishu.kernelsu.ui.screen.modulerepo.RepoSort
-import me.weishu.kernelsu.ui.theme.PaletteStyle
-import me.weishu.kernelsu.ui.util.execKsud
-import me.weishu.kernelsu.ui.util.getFeaturePersistValue
-import me.weishu.kernelsu.ui.util.getFeatureStatus
-import me.weishu.kernelsu.ui.util.getFeatureValue
+import me.weishu.kernelsu.data.model.RepoSort
+import me.weishu.kernelsu.core.ksu.execKsud
+import me.weishu.kernelsu.core.ksu.getFeaturePersistValue
+import me.weishu.kernelsu.core.ksu.getFeatureStatus
+import me.weishu.kernelsu.core.ksu.getFeatureValue
 import java.security.SecureRandom
 
 private const val SETTINGS_PREFS = "settings"
@@ -39,7 +37,7 @@ class SettingsRepositoryImpl : SettingsRepository {
     }
 
     override var uiMode: String
-        get() = prefs.getString("ui_mode", UiMode.DEFAULT_VALUE) ?: UiMode.DEFAULT_VALUE
+        get() = prefs.getString("ui_mode", "miuix") ?: "miuix"
         set(value) = prefs.edit { putString("ui_mode", value) }
 
     override var checkUpdate: Boolean
@@ -67,7 +65,7 @@ class SettingsRepositoryImpl : SettingsRepository {
         set(value) = prefs.edit { putInt("key_color", value) }
 
     override var colorStyle: String
-        get() = prefs.getString("color_style", PaletteStyle.TonalSpot.name) ?: PaletteStyle.TonalSpot.name
+        get() = prefs.getString("color_style", "TonalSpot") ?: "TonalSpot"
         set(value) = prefs.edit { putString("color_style", value) }
 
     override var colorSpec: String

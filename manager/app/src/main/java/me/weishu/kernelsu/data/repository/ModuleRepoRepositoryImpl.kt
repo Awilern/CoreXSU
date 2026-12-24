@@ -22,7 +22,7 @@ import me.weishu.kernelsu.data.registry.RegistryUpdatePolicy
 import me.weishu.kernelsu.data.registry.RegistryUrls
 import me.weishu.kernelsu.data.registry.UpdateVerification
 import me.weishu.kernelsu.ksuApp
-import me.weishu.kernelsu.ui.util.readBody
+import me.weishu.kernelsu.core.net.readBody
 import okhttp3.CacheControl
 import okhttp3.Request
 import java.io.File

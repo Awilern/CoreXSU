@@ -1,5 +1,17 @@
 package me.weishu.kernelsu.data.registry
 
+import me.weishu.kernelsu.core.io.canShareDownload
+
+import me.weishu.kernelsu.core.io.verifyFile
+
+import me.weishu.kernelsu.core.io.copyForInstall
+
+import me.weishu.kernelsu.core.io.RegistryDownloadStore
+
+import me.weishu.kernelsu.core.io.DownloadVerificationException
+
+import me.weishu.kernelsu.core.io.ExpectedFile
+
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

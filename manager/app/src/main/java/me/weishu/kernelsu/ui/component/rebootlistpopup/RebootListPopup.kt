@@ -12,7 +12,7 @@ import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
 import me.weishu.kernelsu.ui.component.dialog.rememberConfirmDialog
-import me.weishu.kernelsu.ui.util.reboot
+import me.weishu.kernelsu.core.ksu.reboot
 
 data class RebootListOption(
     @param:StringRes val labelRes: Int,

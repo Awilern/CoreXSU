@@ -6,11 +6,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.data.model.TemplateInfo
 import me.weishu.kernelsu.ksuApp
-import me.weishu.kernelsu.ui.util.getAppProfileTemplate
-import me.weishu.kernelsu.ui.util.listAppProfileTemplates
-import me.weishu.kernelsu.ui.util.readBody
-import me.weishu.kernelsu.ui.util.readJson
-import me.weishu.kernelsu.ui.util.setAppProfileTemplate
+import me.weishu.kernelsu.core.ksu.getAppProfileTemplate
+import me.weishu.kernelsu.core.ksu.listAppProfileTemplates
+import me.weishu.kernelsu.core.net.readBody
+import me.weishu.kernelsu.core.net.readJson
+import me.weishu.kernelsu.core.ksu.setAppProfileTemplate
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject

@@ -10,10 +10,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import me.weishu.kernelsu.data.registry.DownloadVerificationException
-import me.weishu.kernelsu.data.registry.ExpectedFile
+import me.weishu.kernelsu.core.io.DownloadVerificationException
+import me.weishu.kernelsu.core.io.ExpectedFile
 import me.weishu.kernelsu.data.registry.RegistryUrls
-import me.weishu.kernelsu.data.registry.canShareDownload
+import me.weishu.kernelsu.core.io.canShareDownload
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 

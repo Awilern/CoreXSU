@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.data.repository.ModuleRepositoryImpl
-import me.weishu.kernelsu.ui.util.runModuleAction
+import me.weishu.kernelsu.core.ksu.runModuleAction
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date

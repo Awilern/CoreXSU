@@ -1,5 +1,9 @@
 package me.weishu.kernelsu.ui.util
 
+import me.weishu.kernelsu.core.ksu.flashModule
+
+import me.weishu.kernelsu.core.ksu.toggleModule
+
 import android.net.Uri
 import android.util.Log
 import kotlinx.coroutines.Dispatchers

@@ -20,7 +20,7 @@ import me.weishu.kernelsu.R
 import me.weishu.kernelsu.data.repository.SettingsRepositoryImpl
 import me.weishu.kernelsu.ui.MainActivity
 import me.weishu.kernelsu.ui.screen.module.ShortcutType
-import me.weishu.kernelsu.ui.util.getRootShell
+import me.weishu.kernelsu.core.ksu.getRootShell
 import me.weishu.kernelsu.ui.util.isColorOS
 import me.weishu.kernelsu.ui.util.isHyperOS
 import me.weishu.kernelsu.ui.util.isMiui

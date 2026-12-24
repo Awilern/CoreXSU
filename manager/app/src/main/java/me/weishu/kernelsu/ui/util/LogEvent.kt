@@ -1,5 +1,9 @@
 package me.weishu.kernelsu.ui.util
 
+import me.weishu.kernelsu.core.ksu.listModules
+
+import me.weishu.kernelsu.core.ksu.getRootShell
+
 import android.content.Context
 import android.os.Build
 import android.system.Os

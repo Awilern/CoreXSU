@@ -19,7 +19,7 @@ import me.weishu.kernelsu.ksuApp
 import me.weishu.kernelsu.ui.screen.settings.SettingsUiState
 import me.weishu.kernelsu.ui.theme.ColorMode
 import me.weishu.kernelsu.ui.util.LspManager
-import me.weishu.kernelsu.ui.util.rootAvailable
+import me.weishu.kernelsu.core.ksu.rootAvailable
 
 class SettingsViewModel(
     private val repo: SettingsRepository = SettingsRepositoryImpl()

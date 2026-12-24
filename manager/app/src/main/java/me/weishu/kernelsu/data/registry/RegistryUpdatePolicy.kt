@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.data.registry
 
+import me.weishu.kernelsu.core.io.ExpectedFile
+
 /** How an `updateJson` update of an installed module is downloaded and verified. */
 sealed interface UpdateVerification {
     /** Not a registry update: download as before, without registry checks. */

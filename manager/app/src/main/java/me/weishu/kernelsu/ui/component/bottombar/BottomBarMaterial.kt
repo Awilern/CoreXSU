@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.component.bottombar
 
+import me.weishu.kernelsu.core.ksu.isFullFeatured
+
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
@@ -34,7 +36,7 @@ import androidx.compose.ui.graphics.Color
 
 @Composable
 fun BottomBarMaterial(navigationBadge: NavigationBadgeState) {
-    val fullFeatured = Natives.isFullFeatured()
+    val fullFeatured = isFullFeatured()
     if (!fullFeatured) return
 
     val mainPagerState = LocalMainPagerState.current

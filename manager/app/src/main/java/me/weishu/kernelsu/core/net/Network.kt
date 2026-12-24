@@ -1,4 +1,4 @@
-package me.weishu.kernelsu.ui.util
+package me.weishu.kernelsu.core.net
 
 import android.content.Context
 import android.net.ConnectivityManager

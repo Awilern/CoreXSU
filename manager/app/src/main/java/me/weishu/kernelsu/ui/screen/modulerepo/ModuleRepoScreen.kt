@@ -37,8 +37,8 @@ import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.data.model.RepoRelease
-import me.weishu.kernelsu.data.registry.DownloadVerificationException
-import me.weishu.kernelsu.data.registry.ExpectedFile
+import me.weishu.kernelsu.core.io.DownloadVerificationException
+import me.weishu.kernelsu.core.io.ExpectedFile
 import me.weishu.kernelsu.data.registry.RegistryUrls
 import me.weishu.kernelsu.data.script.ScriptRepository
 import me.weishu.kernelsu.data.script.ScriptRunRecord
@@ -53,7 +53,7 @@ import me.weishu.kernelsu.ui.screen.flash.FlashIt
 import me.weishu.kernelsu.ui.screen.scriptrun.ScriptRunArg
 import me.weishu.kernelsu.ui.util.DownloadManager
 import me.weishu.kernelsu.ui.util.download
-import me.weishu.kernelsu.ui.util.readBody
+import me.weishu.kernelsu.core.net.readBody
 import me.weishu.kernelsu.ui.viewmodel.ModuleRepoDetailViewModel
 import me.weishu.kernelsu.ui.viewmodel.ModuleRepoViewModel
 import me.weishu.kernelsu.ui.viewmodel.ModuleViewModel

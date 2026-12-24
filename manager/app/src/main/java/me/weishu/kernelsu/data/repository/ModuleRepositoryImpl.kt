@@ -5,9 +5,9 @@ import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.data.model.Module
 import me.weishu.kernelsu.data.model.ModuleUpdateInfo
 import me.weishu.kernelsu.ksuApp
-import me.weishu.kernelsu.ui.util.listModules
-import me.weishu.kernelsu.ui.util.module.sanitizeVersionString
-import me.weishu.kernelsu.ui.util.readJson
+import me.weishu.kernelsu.core.ksu.listModules
+import me.weishu.kernelsu.core.util.sanitizeVersionString
+import me.weishu.kernelsu.core.net.readJson
 import okhttp3.CacheControl
 import okhttp3.Request
 import org.json.JSONArray

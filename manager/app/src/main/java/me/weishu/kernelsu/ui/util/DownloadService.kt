@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.util
 
+import me.weishu.kernelsu.core.ksu.getFileName
+
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -24,9 +26,9 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import me.weishu.kernelsu.R
-import me.weishu.kernelsu.data.registry.DownloadVerificationException
-import me.weishu.kernelsu.data.registry.ExpectedFile
-import me.weishu.kernelsu.data.registry.RegistryDownloadStore
+import me.weishu.kernelsu.core.io.DownloadVerificationException
+import me.weishu.kernelsu.core.io.ExpectedFile
+import me.weishu.kernelsu.core.io.RegistryDownloadStore
 import me.weishu.kernelsu.data.registry.RegistryUrls
 import me.weishu.kernelsu.data.repository.SettingsRepositoryImpl
 import me.weishu.kernelsu.ksuApp

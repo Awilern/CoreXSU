@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.component.bottombar
 
+import me.weishu.kernelsu.core.ksu.isFullFeatured
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.WindowInsets
@@ -51,7 +53,7 @@ fun BottomBarMiuix(
     navigationBadge: NavigationBadgeState,
     modifier: Modifier,
 ) {
-    val fullFeatured = Natives.isFullFeatured()
+    val fullFeatured = isFullFeatured()
     if (!fullFeatured) return
 
     val mainState = LocalMainPagerState.current

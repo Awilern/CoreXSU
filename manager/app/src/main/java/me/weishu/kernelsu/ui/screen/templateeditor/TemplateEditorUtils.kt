@@ -3,8 +3,8 @@ package me.weishu.kernelsu.ui.screen.templateeditor
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.data.model.TemplateInfo
 import me.weishu.kernelsu.toRawFlags
-import me.weishu.kernelsu.ui.util.getAppProfileTemplate
-import me.weishu.kernelsu.ui.util.setAppProfileTemplate
+import me.weishu.kernelsu.core.ksu.getAppProfileTemplate
+import me.weishu.kernelsu.core.ksu.setAppProfileTemplate
 
 fun toNativeProfile(templateInfo: TemplateInfo): Natives.Profile {
     val allFlags = Natives.Profile.RootProfileFlag.entries

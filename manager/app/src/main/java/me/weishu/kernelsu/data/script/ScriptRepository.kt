@@ -17,13 +17,13 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.BuildConfig
 import me.weishu.kernelsu.Natives
-import me.weishu.kernelsu.data.registry.DownloadVerificationException
-import me.weishu.kernelsu.data.registry.RegistryDownloadStore
-import me.weishu.kernelsu.data.registry.copyForInstall
+import me.weishu.kernelsu.core.io.DownloadVerificationException
+import me.weishu.kernelsu.core.io.RegistryDownloadStore
+import me.weishu.kernelsu.core.io.copyForInstall
 import me.weishu.kernelsu.data.script.ScriptRepository.released
 import me.weishu.kernelsu.data.script.ScriptRepository.root
 import me.weishu.kernelsu.ksuApp
-import me.weishu.kernelsu.ui.util.removeAsRoot
+import me.weishu.kernelsu.core.ksu.removeAsRoot
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
