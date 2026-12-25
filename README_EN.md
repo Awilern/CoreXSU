@@ -2,25 +2,27 @@
 
 [中文](README.md) | **English**
 
-> A modified Android Root manager based on [KernelSU](https://github.com/tiann/KernelSU) v3.3.2.
+> A modified Android Root manager based on [KernelSU](https://github.com/tiann/KernelSU) v3.3.2, focused on daily usability and module management.
 
-CoreXSU keeps all the original KernelSU v3.3.2 capabilities and adds improvements focused on **daily usability** and **module management**: custom app background, one-tap install/enable of the built-in LSPosed framework, batch enable/disable of modules, direct editing of module key-value config, and a cleaner look with its own package name.
+CoreXSU keeps the upstream Root management capabilities and adds a custom app background, built-in LSPosed, batch module control, and module configuration management. It uses its own package name and CoreXSU signature, so it can coexist with the official manager.
 
-- **Package name**: `io.github.corexsu` (can coexist with the official KernelSU manager)
-- **App name**: CoreXSU
-- **Baseline**: KernelSU v3.3.2
-- **Target platform**: arm64, all 8 KMIs (android12-5.10 to android17-6.18, incl. android15-6.6)
-- **Current status**: only the Manager is modified; kernel and ksud stay the same as official v3.3.2
+| Item | Description |
+|---|---|
+| Package name | `io.github.corexsu` |
+| App name | CoreXSU |
+| Baseline | KernelSU v3.3.2 |
+| Platform | arm64, all 8 KMIs (android12-5.10 to android17-6.18, incl. android15-6.6) |
+| Version | `v3.3.2-corexsu`, versionCode `32767` |
 
 ---
 
 ## ✨ Features
 
 ### 🎨 Custom background
-- Under **Settings → Theme → Custom background** you can **pick any image as the app background**; the image is copied into app-private storage and persisted.
+- Pick any image as the app background under **Settings → Theme → Custom background**; the image is copied into app-private storage and persisted.
 - Adjust the background **opacity, horizontal/vertical position and zoom**; a small preview layer shows the whole image and the part currently visible on screen, and you can drag the highlighted box to reposition it.
 - With a background enabled, page containers, top bars and bottom bars become transparent so the image shows through (works with both Miuix and Material UI).
-- One-tap **remove custom background** to restore the default theme color.
+- One-tap **remove custom background** restores the default theme color.
 
 ### 🧩 Built-in LSPosed framework (toggleable)
 - The APK bundles **ZygiskNext 1.5.3** and **LSPosed 2.2.3** module packages — no manual download or extra flashing needed.
@@ -31,17 +33,21 @@ CoreXSU keeps all the original KernelSU v3.3.2 capabilities and adds improvement
 - Requires a Zygisk environment; reboot after enabling for LSPosed to take effect.
 
 ### 🗂️ Enhanced module management
-- Module page menu adds **Enable all / Disable all** (skips metamodules); shows a reboot hint or failure count afterwards.
+- The Module page menu adds **Enable all / Disable all** (skips metamodules); shows a reboot hint or failure count afterwards.
 - Every module card has a **Config** entry: view, add, edit, delete and clear persistent key-value config of that module (based on `ksud module config`, stored in `/data/adb/ksu/module_configs/<module_id>/`).
 - The module config page also supports both Miuix and Material UI.
 
-### 🔧 Existing capabilities
-- Full Root management inherited from KernelSU v3.3.2: superuser grants, module installation and management, App Profile, SUSFS compatibility, dark/light themes, Material / Miuix dual UI, etc.
-- Page structure, permissions and module mounting logic stay the same as upstream for easier future upstream sync.
+### 📱 No-root experience
+- The app opens even without root: the Home page provides a **Settings** entry so you can try features such as custom background.
+- In non-full Root mode it reduces preloaded pages to avoid a laggy or unresponsive Settings page.
+
+### 🔧 Upstream capabilities
+- Full Root management inherited from KernelSU v3.3.2: superuser grants, module installation and management, App Profile, SELinux hide, dark/light themes, Material / Miuix dual UI, etc.
+- Page structure, permissions and module mounting logic stay close to upstream for easier future sync.
 
 ---
 
-## 📱 Usage
+## 🚀 Usage
 
 1. Install `CoreXSU_*-debug.apk` (or your own signed release build).
 2. The app opens even without root: the Home page provides a **Settings** entry so you can try features such as custom background.
@@ -86,11 +92,20 @@ Output: `manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 
 ---
 
+## 🔗 Links
+
+- **This repository**: https://github.com/Awilern/CoreXSU
+- **Upstream KernelSU**: https://github.com/tiann/KernelSU
+- **KernelSU docs**: https://kernelsu.org/
+
+---
+
 ## 📋 Changelog
 
-- **2026-12-19**: Removed hide-trace page; added custom background, built-in LSPosed framework (ZygiskNext + LSPosed), module key-value config management, and a Home settings entry when not rooted; rebuilt arm64 ksud and the Manager APK.
+- **2026-12-25**: Improved module config page stability; fixed a laggy/unreachable Settings page when not rooted or not activated; merged custom background into Theme settings with opacity, position, zoom and position preview; completed Manager layering refactoring.
+- **2026-12-23**: Fixed CoreXSU not showing root after Ghost Key jailbreak: ksud now defaults to package `io.github.corexsu`, and `late-load` restarts the CoreXSU manager (with a `monkey` fallback) so it receives a fresh kernel driver fd.
 - **2026-12-20**: Version pinned to `v3.3.2-corexsu` (32767); bundled custom kernel modules for all 8 KMIs (package `io.github.corexsu` + CoreXSU signature) so Ghost Key jailbreak recognizes CoreXSU as the manager.
-- **2026-12-23**: Fixed CoreXSU not showing root after Ghost Key jailbreak: ksud now defaults to package `io.github.corexsu`, and `late-load` restarts the CoreXSU manager (with `monkey` fallback) so it receives a fresh kernel driver fd.
+- **2026-12-19**: Removed the hide-trace page; added custom background, built-in LSPosed framework (ZygiskNext + LSPosed), module key-value config management, and a Home settings entry when not rooted; rebuilt arm64 ksud and the Manager APK.
 
 ---
 

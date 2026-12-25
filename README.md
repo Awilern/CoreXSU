@@ -2,24 +2,26 @@
 
 **中文** | [English](README_EN.md)
 
-> 基于 [KernelSU](https://github.com/tiann/KernelSU) v3.3.2 的 Android Root 管理器二改版本。
+> 基于 [KernelSU](https://github.com/tiann/KernelSU) v3.3.2 的 Android Root 管理器二改版本，专注日常使用与模块管理。
 
-CoreXSU 在保留 KernelSU v3.3.2 原有能力的基础上，针对**日常使用体验**和**模块管理**做了增强：支持自定义应用背景、一键安装/启停内置 LSPosed 框架、批量启停模块、直接管理模块键值配置，并且默认以更干净的外观与独立的包名运行。
+CoreXSU 保留上游 Root 管理能力，并加入自定义背景、内置 LSPosed、模块批量启停与配置管理等功能；使用独立包名和 CoreXSU 签名，可与官方管理器共存。
 
-- **包名**：`io.github.corexsu`（可与官方 KernelSU 管理器共存）
-- **应用名**：CoreXSU
-- **基线版本**：KernelSU v3.3.2
-- **目标平台**：arm64，支持 8 个 KMI（android12-5.10 ~ android17-6.18，含 android15-6.6）
-- **当前状态**：仅修改了 Manager，内核与 ksud 与官方 v3.3.2 保持一致
+| 项目 | 说明 |
+|---|---|
+| 包名 | `io.github.corexsu` |
+| 应用名 | CoreXSU |
+| 基线 | KernelSU v3.3.2 |
+| 平台 | arm64，支持 8 个 KMI（android12-5.10 ~ android17-6.18，含 android15-6.6） |
+| 版本 | `v3.3.2-corexsu`，versionCode `32767` |
 
 ---
 
 ## ✨ 功能特性
 
 ### 🎨 自定义背景
-- 在「设置 → 主题设置 → 自定义背景」中可选择任意图片作为应用背景，图片会复制到应用私有目录并持久化。
-- 支持调整背景**透明度、水平/垂直位置和缩放**，并用一个小图层实时显示背景整体与当前屏幕可见区域；可拖动小图层的亮框直接调整位置。
-- 背景开启时，应用内页面容器、顶栏、底栏会自动透明化，让背景图完整透出（兼容 Miuix 与 Material 两套 UI）。
+- 在「设置 → 主题设置 → 自定义背景」选择任意图片作为应用背景，图片会复制到应用私有目录并持久化。
+- 支持调整背景**透明度、水平/垂直位置和缩放**；小预览层会实时显示整体背景与当前屏幕可见区域，可拖动亮框直接调整位置。
+- 背景开启时，页面容器、顶栏、底栏自动透明化，让背景图完整透出，兼容 Miuix 与 Material 两套 UI。
 - 支持一键**移除自定义背景**，恢复默认主题底色。
 
 ### 🧩 内置 LSPosed 框架（可开关）
@@ -35,13 +37,17 @@ CoreXSU 在保留 KernelSU v3.3.2 原有能力的基础上，针对**日常使�
 - 每个模块卡片新增「**配置**」入口，支持查看、新增、编辑、删除、清空模块的持久键值配置（基于 `ksud module config`，数据存于 `/data/adb/ksu/module_configs/<module_id>/`）。
 - 模块配置页面同样提供 Miuix / Material 双套 UI。
 
-### 🔧 原有能力
-- 基于 KernelSU v3.3.2 的完整 Root 管理：超级用户授权、模块安装与管理、App Profile、SUSFS 兼容、深色/浅色主题、Material / Miuix 双 UI 等。
+### 📱 无 root 体验
+- 未 root 时也可打开应用，首页提供「设置」入口，可先体验自定义背景等功能。
+- 非完整 Root 模式下会减少预加载页面，避免设置页卡顿或无响应。
+
+### 🔧 上游能力
+- 基于 KernelSU v3.3.2 的完整 Root 管理：超级用户授权、模块安装与管理、App Profile、SELinux hide、深色/浅色主题、Material / Miuix 双 UI 等。
 - 页面结构、权限与模块挂载逻辑与上游保持一致，便于后续跟进上游更新。
 
 ---
 
-## 📱 使用说明
+## 🚀 使用说明
 
 1. 安装 `CoreXSU_*-debug.apk`（或你自行签名的 release 包）。
 2. 未 root 时也可打开应用：首页会提供「设置」入口，可先体验自定义背景等功能。
@@ -96,9 +102,10 @@ cd manager
 
 ## 📋 更新记录
 
-- **2026-12-19**：移除隐藏与痕迹页面；新增自定义背景、内置 LSPosed 框架（ZygiskNext + LSPosed）、模块键值配置管理、首页无 root 设置入口；重建 arm64 ksud 与 Manager APK。
-- **2026-12-20**：版本号固定为 `v3.3.2-corexsu`（32767）；内置全部 8 个 KMI 的自定义内核模块（包名 `io.github.corexsu` + CoreXSU 签名），Ghost Key 越狱后可识别 CoreXSU 为管理器。
+- **2026-12-25**：优化模块配置页稳定性；修复无 root / 未激活时设置页卡顿与不可达问题；自定义背景并入主题设置，支持透明度、位置、缩放与位置预览；完成 Manager 分层重构。
 - **2026-12-23**：修复 Ghost Key 越狱后管理器不显示 Root 的问题：ksud 默认包名改为 `io.github.corexsu`，`late-load` 后正确重启 CoreXSU 管理器以重新获取内核驱动 fd（失败时 `monkey` 兜底）。
+- **2026-12-20**：版本号固定为 `v3.3.2-corexsu`（32767）；内置全部 8 个 KMI 的自定义内核模块（包名 `io.github.corexsu` + CoreXSU 签名），Ghost Key 越狱后可识别 CoreXSU 为管理器。
+- **2026-12-19**：移除隐藏与痕迹页面；新增自定义背景、内置 LSPosed 框架（ZygiskNext + LSPosed）、模块键值配置管理、首页无 root 设置入口；重建 arm64 ksud 与 Manager APK。
 
 ---
 
