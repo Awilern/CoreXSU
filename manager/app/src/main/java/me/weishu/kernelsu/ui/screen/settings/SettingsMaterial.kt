@@ -158,30 +158,6 @@ fun SettingPagerMaterial(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
                 content = listOf(
                     {
-                        val bg = uiState.customBackground
-                        SegmentedListItem(
-                            onClick = actions.onPickCustomBackground,
-                            headlineContent = { Text(stringResource(id = R.string.settings_custom_background)) },
-                            supportingContent = {
-                                Text(
-                                    stringResource(
-                                        if (bg.isBlank()) R.string.settings_custom_background_none
-                                        else R.string.settings_custom_background_set
-                                    )
-                                )
-                            },
-                            leadingContent = { Icon(Icons.Filled.Image, stringResource(id = R.string.settings_custom_background)) },
-                        )
-                    },
-                    {
-                        if (uiState.customBackground.isNotBlank()) {
-                            SegmentedListItem(
-                                onClick = actions.onClearCustomBackground,
-                                headlineContent = { Text(stringResource(id = R.string.settings_custom_background_clear)) },
-                            )
-                        }
-                    },
-                    {
                         SegmentedSwitchItem(
                             icon = Icons.Filled.Extension,
                             title = stringResource(id = R.string.settings_lsp),

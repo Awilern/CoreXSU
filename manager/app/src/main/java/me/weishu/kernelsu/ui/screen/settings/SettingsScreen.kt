@@ -1,15 +1,9 @@
 package me.weishu.kernelsu.ui.screen.settings
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
-import android.net.Uri
-import androidx.compose.ui.platform.LocalContext
-import me.weishu.kernelsu.ksuApp
-import java.io.File
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -80,21 +74,6 @@ private fun SettingsContent(
         onPauseOrDispose { }
     }
 
-    val context = LocalContext.current
-    val bgPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
-    ) { uri: Uri? ->
-        if (uri != null) {
-            runCatching {
-                val target = File(ksuApp.filesDir, "custom_background")
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    target.outputStream().use { output -> input.copyTo(output) }
-                }
-                viewModel.setCustomBackground(target.absolutePath)
-            }
-        }
-    }
-
     val actions = SettingsScreenActions(
         onSetCheckUpdate = viewModel::setCheckUpdate,
         onSetCheckModuleUpdate = viewModel::setCheckModuleUpdate,
@@ -114,13 +93,6 @@ private fun SettingsContent(
         onSetAutoJailbreak = viewModel::setAutoJailbreak,
         onSetUseSoftReboot = viewModel::setUseSoftReboot,
         onOpenAbout = { navigator.push(Route.About) },
-        onSetCustomBackground = viewModel::setCustomBackground,
-        onPickCustomBackground = {
-            bgPicker.launch("image/*")
-        },
-        onClearCustomBackground = {
-            viewModel.setCustomBackground("")
-        },
         onSetLspEnabled = viewModel::setLspEnabled,
     )
 

@@ -92,6 +92,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.R
+import me.weishu.kernelsu.ui.component.background.BackgroundSettingsMaterialCard
 import me.weishu.kernelsu.ui.component.bottombar.useNavigationRail
 import me.weishu.kernelsu.ui.component.material.ExpressiveScaffold
 import me.weishu.kernelsu.ui.component.material.ExpressiveToggleButton
@@ -114,6 +115,8 @@ import kotlin.math.roundToInt
 fun ColorPaletteScreenMaterial(
     state: ColorPaletteUiState,
     actions: ColorPaletteScreenActions,
+    onPickBackground: () -> Unit = {},
+    onClearBackground: () -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
     val uiState = state.uiState
@@ -292,6 +295,15 @@ fun ColorPaletteScreenMaterial(
                             )
                         }
                     )
+                )
+            }
+
+            item {
+                BackgroundSettingsMaterialCard(
+                    state = uiState,
+                    actions = actions,
+                    onPick = onPickBackground,
+                    onClear = onClearBackground,
                 )
             }
 

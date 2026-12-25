@@ -172,6 +172,22 @@ class SettingsRepositoryImpl : SettingsRepository {
         get() = prefs.getString("custom_background", "") ?: ""
         set(value) = prefs.edit { putString("custom_background", value) }
 
+    override var customBackgroundOpacity: Float
+        get() = prefs.getFloat("custom_background_opacity", 1f).coerceIn(0f, 1f)
+        set(value) = prefs.edit { putFloat("custom_background_opacity", value.coerceIn(0f, 1f)) }
+
+    override var customBackgroundOffsetX: Float
+        get() = prefs.getFloat("custom_background_offset_x", 0f).coerceIn(-1f, 1f)
+        set(value) = prefs.edit { putFloat("custom_background_offset_x", value.coerceIn(-1f, 1f)) }
+
+    override var customBackgroundOffsetY: Float
+        get() = prefs.getFloat("custom_background_offset_y", 0f).coerceIn(-1f, 1f)
+        set(value) = prefs.edit { putFloat("custom_background_offset_y", value.coerceIn(-1f, 1f)) }
+
+    override var customBackgroundZoom: Float
+        get() = prefs.getFloat("custom_background_zoom", 1f).coerceIn(1f, 2.5f)
+        set(value) = prefs.edit { putFloat("custom_background_zoom", value.coerceIn(1f, 2.5f)) }
+
     override var lspEnabled: Boolean
         get() = prefs.getBoolean("lsp_enabled", false)
         set(value) = prefs.edit { putBoolean("lsp_enabled", value) }

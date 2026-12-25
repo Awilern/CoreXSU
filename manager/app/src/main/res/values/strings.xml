@@ -406,4 +406,12 @@
     <string name="module_config_delete_failed">Failed to delete config</string>
     <string name="module_config_cleared">All config cleared</string>
     <string name="module_config_clear_failed">Failed to clear config</string>
+    <string name="settings_background_section">Custom background</string>
+    <string name="background_pick">Choose image</string>
+    <string name="background_pick_again">Change image</string>
+    <string name="settings_background_preview_hint">Drag the highlighted box to change which part of the background the screen shows.</string>
+    <string name="settings_background_opacity">Opacity</string>
+    <string name="settings_background_offset_x">Horizontal position</string>
+    <string name="settings_background_offset_y">Vertical position</string>
+    <string name="settings_background_zoom">Zoom</string>
 </resources>

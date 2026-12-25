@@ -16,5 +16,9 @@ data class MainActivityUiState(
     val moduleDescriptionMaxLines: Int = 4,
     val uiMode: UiMode,
     val customBackground: String = "",
+    val customBackgroundOpacity: Float = 1f,
+    val customBackgroundOffsetX: Float = 0f,
+    val customBackgroundOffsetY: Float = 0f,
+    val customBackgroundZoom: Float = 1f,
     val lspEnabled: Boolean = false,
 )

@@ -54,6 +54,10 @@ class MainActivityViewModel(
             moduleDescriptionMaxLines = settingRepo.moduleDescriptionMaxLines,
             uiMode = UiMode.fromValue(settingRepo.uiMode),
             customBackground = settingRepo.customBackground,
+            customBackgroundOpacity = settingRepo.customBackgroundOpacity,
+            customBackgroundOffsetX = settingRepo.customBackgroundOffsetX,
+            customBackgroundOffsetY = settingRepo.customBackgroundOffsetY,
+            customBackgroundZoom = settingRepo.customBackgroundZoom,
             lspEnabled = settingRepo.lspEnabled,
         )
     }
@@ -74,6 +78,10 @@ class MainActivityViewModel(
             "pager_interception_mode",
             "ui_mode",
             "custom_background",
+            "custom_background_opacity",
+            "custom_background_offset_x",
+            "custom_background_offset_y",
+            "custom_background_zoom",
             "lsp_enabled",
         )
     }

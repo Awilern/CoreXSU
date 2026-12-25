@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
@@ -311,6 +312,16 @@ class MainActivity : ComponentActivity() {
                     }
 
                     val customBackground = uiState.customBackground
+                    val customBackgroundLayer: @Composable (Modifier) -> Unit = { modifier ->
+                        CustomBackgroundLayer(
+                            path = customBackground,
+                            modifier = modifier,
+                            opacity = uiState.customBackgroundOpacity,
+                            offsetX = uiState.customBackgroundOffsetX,
+                            offsetY = uiState.customBackgroundOffsetY,
+                            zoom = uiState.customBackgroundZoom,
+                        )
+                    }
                     when (uiMode) {
                         UiMode.Material -> androidx.compose.material3.Scaffold(
                             containerColor = if (customBackground.isNotBlank()) androidx.compose.ui.graphics.Color.Transparent
@@ -318,8 +329,8 @@ class MainActivity : ComponentActivity() {
                         ) {
                             IntentDispatcher(intentChannel = intentChannel)
                             if (customBackground.isNotBlank()) {
-                                Box(Modifier.fillMaxSize()) {
-                                    CustomBackgroundLayer(customBackground, Modifier.fillMaxSize())
+                                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)) {
+                                    customBackgroundLayer(Modifier.fillMaxSize())
                                     navDisplay()
                                 }
                             } else {
@@ -336,9 +347,13 @@ class MainActivity : ComponentActivity() {
                                         GlassMenuHost {
                                             Box(Modifier.then(if (pageBackdrop != null) Modifier.layerBackdrop(pageBackdrop) else Modifier)) {
                                                 if (customBackground.isNotBlank()) {
-                                                    CustomBackgroundLayer(customBackground, Modifier.fillMaxSize())
+                                                    Box(Modifier.fillMaxSize().background(MiuixTheme.colorScheme.surface)) {
+                                                        customBackgroundLayer(Modifier.fillMaxSize())
+                                                        navDisplay()
+                                                    }
+                                                } else {
+                                                    navDisplay()
                                                 }
-                                                navDisplay()
                                             }
                                         }
                                     }

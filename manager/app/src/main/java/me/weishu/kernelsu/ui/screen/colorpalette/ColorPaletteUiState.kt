@@ -32,4 +32,7 @@ data class ColorPaletteScreenActions(
     val onSetPagerInterceptionMode: (Int) -> Unit,
     val onSetPageScale: (Float) -> Unit,
     val onSetModuleDescriptionMaxLines: (Int) -> Unit,
+    val onSetCustomBackgroundOpacity: (Float) -> Unit,
+    val onSetCustomBackgroundOffset: (Float, Float) -> Unit,
+    val onSetCustomBackgroundZoom: (Float) -> Unit,
 )

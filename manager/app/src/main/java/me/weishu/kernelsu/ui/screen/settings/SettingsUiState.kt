@@ -65,6 +65,10 @@ data class SettingsUiState(
 
     // Custom background
     val customBackground: String = "",
+    val customBackgroundOpacity: Float = 1f,
+    val customBackgroundOffsetX: Float = 0f,
+    val customBackgroundOffsetY: Float = 0f,
+    val customBackgroundZoom: Float = 1f,
 
     // Built-in LSPosed framework
     val lspEnabled: Boolean = false,
@@ -88,8 +92,5 @@ data class SettingsScreenActions(
     val onSetAutoJailbreak: (Boolean) -> Unit,
     val onSetUseSoftReboot: (Boolean) -> Unit,
     val onOpenAbout: () -> Unit,
-    val onSetCustomBackground: (String) -> Unit,
     val onSetLspEnabled: (Boolean) -> Unit,
-    val onPickCustomBackground: () -> Unit,
-    val onClearCustomBackground: () -> Unit,
 )

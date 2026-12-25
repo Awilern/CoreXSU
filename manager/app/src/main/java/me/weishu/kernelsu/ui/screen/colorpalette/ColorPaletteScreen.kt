@@ -1,9 +1,14 @@
 package me.weishu.kernelsu.ui.screen.colorpalette
 
+import android.net.Uri
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import java.io.File
+import me.weishu.kernelsu.ksuApp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -23,6 +28,19 @@ fun ColorPaletteScreen() {
     val activity = LocalActivity.current
     val viewModel = viewModel<SettingsViewModel>()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val bgPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            runCatching {
+                val target = File(ksuApp.filesDir, "custom_background")
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    target.outputStream().use { output -> input.copyTo(output) }
+                }
+                viewModel.setCustomBackground(target.absolutePath)
+            }
+        }
+    }
     val currentPaletteStyle = try {
         PaletteStyle.valueOf(uiState.colorStyle)
     } catch (_: Exception) {
@@ -60,10 +78,23 @@ fun ColorPaletteScreen() {
         onSetPagerInterceptionMode = viewModel::setPagerInterceptionMode,
         onSetPageScale = viewModel::setPageScale,
         onSetModuleDescriptionMaxLines = viewModel::setModuleDescriptionMaxLines,
+        onSetCustomBackgroundOpacity = viewModel::setCustomBackgroundOpacity,
+        onSetCustomBackgroundOffset = viewModel::setCustomBackgroundOffset,
+        onSetCustomBackgroundZoom = viewModel::setCustomBackgroundZoom,
     )
 
     when (LocalUiMode.current) {
-        UiMode.Miuix -> ColorPaletteScreenMiuix(state, actions)
-        UiMode.Material -> ColorPaletteScreenMaterial(state, actions)
+        UiMode.Miuix -> ColorPaletteScreenMiuix(
+            state = state,
+            actions = actions,
+            onPickBackground = { bgPicker.launch("image/*") },
+            onClearBackground = { viewModel.setCustomBackground("") },
+        )
+        UiMode.Material -> ColorPaletteScreenMaterial(
+            state = state,
+            actions = actions,
+            onPickBackground = { bgPicker.launch("image/*") },
+            onClearBackground = { viewModel.setCustomBackground("") },
+        )
     }
 }

@@ -400,4 +400,12 @@
     <string name="module_config_delete_failed">配置删除失败</string>
     <string name="module_config_cleared">配置已清空</string>
     <string name="module_config_clear_failed">配置清空失败</string>
+    <string name="settings_background_section">自定义背景</string>
+    <string name="background_pick">选择图片</string>
+    <string name="background_pick_again">更换图片</string>
+    <string name="settings_background_preview_hint">在小图层里拖动亮框可调整屏幕显示的位置。</string>
+    <string name="settings_background_opacity">透明度</string>
+    <string name="settings_background_offset_x">水平位置</string>
+    <string name="settings_background_offset_y">垂直位置</string>
+    <string name="settings_background_zoom">缩放</string>
 </resources>

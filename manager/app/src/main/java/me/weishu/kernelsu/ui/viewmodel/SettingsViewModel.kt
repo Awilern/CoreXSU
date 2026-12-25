@@ -105,6 +105,10 @@ class SettingsViewModel(
             val useSoftReboot = repo.useSoftReboot
             val isLateLoadMode = Natives.isLateLoadMode
             val customBackground = repo.customBackground
+            val customBackgroundOpacity = repo.customBackgroundOpacity
+            val customBackgroundOffsetX = repo.customBackgroundOffsetX
+            val customBackgroundOffsetY = repo.customBackgroundOffsetY
+            val customBackgroundZoom = repo.customBackgroundZoom
             val lspEnabled = repo.lspEnabled
 
             _uiState.update {
@@ -146,6 +150,10 @@ class SettingsViewModel(
                     useSoftReboot = useSoftReboot,
                     isLateLoadMode = isLateLoadMode,
                     customBackground = customBackground,
+                    customBackgroundOpacity = customBackgroundOpacity,
+                    customBackgroundOffsetX = customBackgroundOffsetX,
+                    customBackgroundOffsetY = customBackgroundOffsetY,
+                    customBackgroundZoom = customBackgroundZoom,
                     lspEnabled = lspEnabled,
                 )
             }
@@ -394,7 +402,42 @@ class SettingsViewModel(
 
     fun setCustomBackground(path: String) {
         repo.customBackground = path
-        _uiState.update { it.copy(customBackground = path) }
+        if (path.isNotBlank()) {
+            // A newly picked image starts centered at cover scale; opacity is kept.
+            repo.customBackgroundOffsetX = 0f
+            repo.customBackgroundOffsetY = 0f
+            repo.customBackgroundZoom = 1f
+            _uiState.update {
+                it.copy(
+                    customBackground = path,
+                    customBackgroundOffsetX = 0f,
+                    customBackgroundOffsetY = 0f,
+                    customBackgroundZoom = 1f,
+                )
+            }
+        } else {
+            _uiState.update { it.copy(customBackground = path) }
+        }
+    }
+
+    fun setCustomBackgroundOpacity(opacity: Float) {
+        val value = opacity.coerceIn(0f, 1f)
+        repo.customBackgroundOpacity = value
+        _uiState.update { it.copy(customBackgroundOpacity = value) }
+    }
+
+    fun setCustomBackgroundOffset(x: Float, y: Float) {
+        val valueX = x.coerceIn(-1f, 1f)
+        val valueY = y.coerceIn(-1f, 1f)
+        repo.customBackgroundOffsetX = valueX
+        repo.customBackgroundOffsetY = valueY
+        _uiState.update { it.copy(customBackgroundOffsetX = valueX, customBackgroundOffsetY = valueY) }
+    }
+
+    fun setCustomBackgroundZoom(zoom: Float) {
+        val value = zoom.coerceIn(1f, 2.5f)
+        repo.customBackgroundZoom = value
+        _uiState.update { it.copy(customBackgroundZoom = value) }
     }
 
     fun setLspEnabled(enabled: Boolean) {

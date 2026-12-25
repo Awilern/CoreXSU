@@ -160,23 +160,6 @@ fun SettingPagerMiuix(
                             .padding(top = 12.dp)
                             .fillMaxWidth(),
                     ) {
-                        val bg = uiState.customBackground
-                        val bgSummary = if (bg.isBlank()) {
-                            stringResource(id = R.string.settings_custom_background_none)
-                        } else {
-                            stringResource(id = R.string.settings_custom_background_set)
-                        }
-                        ArrowPreference(
-                            title = stringResource(id = R.string.settings_custom_background),
-                            summary = bgSummary,
-                            onClick = actions.onPickCustomBackground
-                        )
-                        if (bg.isNotBlank()) {
-                            ArrowPreference(
-                                title = stringResource(id = R.string.settings_custom_background_clear),
-                                onClick = actions.onClearCustomBackground
-                            )
-                        }
                         SwitchPreference(
                             title = stringResource(id = R.string.settings_lsp),
                             summary = stringResource(id = R.string.settings_lsp_summary),

@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.materialkolor.dynamiccolor.ColorSpec
 import me.weishu.kernelsu.R
+import me.weishu.kernelsu.ui.component.background.BackgroundSettingsMiuixCard
 import me.weishu.kernelsu.ui.component.miuix.ScaleDialog
 import me.weishu.kernelsu.ui.theme.AppSettings
 import me.weishu.kernelsu.ui.theme.ColorMode
@@ -98,6 +99,8 @@ import kotlin.math.roundToInt
 fun ColorPaletteScreenMiuix(
     state: ColorPaletteUiState,
     actions: ColorPaletteScreenActions,
+    onPickBackground: () -> Unit = {},
+    onClearBackground: () -> Unit = {},
 ) {
     val scrollBehavior = MiuixScrollBehavior()
     val enableBlurState = LocalEnableBlur.current
@@ -267,6 +270,16 @@ fun ColorPaletteScreenMiuix(
                                     hapticEffect = SliderDefaults.SliderHapticEffect.Step,
                                 )
                             },
+                        )
+                    }
+                }
+                item(key = "background") {
+                    ThemeSettingsGroup(R.string.settings_background_section) {
+                        BackgroundSettingsMiuixCard(
+                            state = uiState,
+                            actions = actions,
+                            onPick = onPickBackground,
+                            onClear = onClearBackground,
                         )
                     }
                 }

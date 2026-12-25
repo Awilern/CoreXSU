@@ -32,6 +32,14 @@ interface SettingsRepository {
     var useSoftReboot: Boolean
     /** Custom background image URI/path, empty = none. */
     var customBackground: String
+    /** Alpha (0..1) applied to the custom background image. */
+    var customBackgroundOpacity: Float
+    /** Horizontal crop focus (-1..1, 0 = center). */
+    var customBackgroundOffsetX: Float
+    /** Vertical crop focus (-1..1, 0 = center). */
+    var customBackgroundOffsetY: Float
+    /** Extra zoom on top of the cover scale (1 = cover only). */
+    var customBackgroundZoom: Float
     /** Built-in LSPosed framework toggle. */
     var lspEnabled: Boolean
     val intentToken: String

@@ -17,7 +17,8 @@ CoreXSU keeps all the original KernelSU v3.3.2 capabilities and adds improvement
 ## ✨ Features
 
 ### 🎨 Custom background
-- In **Settings** you can **pick any image as the app background**; the image is copied into app-private storage and persisted.
+- Under **Settings → Theme → Custom background** you can **pick any image as the app background**; the image is copied into app-private storage and persisted.
+- Adjust the background **opacity, horizontal/vertical position and zoom**; a small preview layer shows the whole image and the part currently visible on screen, and you can drag the highlighted box to reposition it.
 - With a background enabled, page containers, top bars and bottom bars become transparent so the image shows through (works with both Miuix and Material UI).
 - One-tap **remove custom background** to restore the default theme color.
 
