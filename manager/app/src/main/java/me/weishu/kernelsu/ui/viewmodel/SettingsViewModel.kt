@@ -50,44 +50,56 @@ class SettingsViewModel(
             val enableWebDebugging = repo.enableWebDebugging
             val colorStyle = repo.colorStyle
             val colorSpec = repo.colorSpec
-            val isLkmMode = repo.isLkmMode()
+            // The feature cards are only shown while the manager is recognized, so in the
+            // non-root / no-manager state skip the ksud feature queries entirely. They spawn
+            // a root shell job per feature and make opening settings noticeably slow there.
+            val isManager = Natives.isManager
+            val isLkmMode = if (isManager) repo.isLkmMode() else false
 
             // Async loading for natives/features
-            val suCompatStatus = repo.getSuCompatStatus()
-            val suCompatPersistValue = repo.getSuCompatPersistValue()
-            val isSuEnabled = repo.isSuEnabled()
+            val suCompatStatus = if (isManager) repo.getSuCompatStatus() else ""
+            val suCompatPersistValue = if (isManager) repo.getSuCompatPersistValue() else null
+            val isSuEnabled = if (isManager) repo.isSuEnabled() else false
 
             // Forced features show the value in effect, the persisted one is ignored
-            val suCompatMode = when {
+            val suCompatMode = if (!isManager) {
+                0
+            } else when {
                 suCompatStatus == "forced" -> if (isSuEnabled) 0 else 2
                 suCompatPersistValue == 0L -> 2
                 !isSuEnabled -> 1
                 else -> 0
             }
 
-            val kernelUmountStatus = repo.getKernelUmountStatus()
-            val isKernelUmountEnabled = repo.isKernelUmountEnabled()
-            val selinuxHideStatus = repo.getSelinuxHideStatus()
-            val isSelinuxHideEnabled = repo.isSelinuxHideEnabled()
-            val sulogStatus = repo.getSulogStatus()
-            val isSulogEnabled = if (sulogStatus == "forced") {
+            val kernelUmountStatus = if (isManager) repo.getKernelUmountStatus() else ""
+            val isKernelUmountEnabled = if (isManager) repo.isKernelUmountEnabled() else false
+            val selinuxHideStatus = if (isManager) repo.getSelinuxHideStatus() else ""
+            val isSelinuxHideEnabled = if (isManager) repo.isSelinuxHideEnabled() else false
+            val sulogStatus = if (isManager) repo.getSulogStatus() else ""
+            val isSulogEnabled = if (!isManager) {
+                false
+            } else if (sulogStatus == "forced") {
                 repo.getSulogValue() == 1L
             } else {
                 repo.getSulogPersistValue() == 1L
             }
-            val adbRootStatus = repo.getAdbRootStatus()
-            val isAdbRootEnabled = if (adbRootStatus == "forced") {
+            val adbRootStatus = if (isManager) repo.getAdbRootStatus() else ""
+            val isAdbRootEnabled = if (!isManager) {
+                false
+            } else if (adbRootStatus == "forced") {
                 repo.getAdbRootValue() == 1L
             } else {
                 repo.getAdbRootPersistValue() == 1L
             }
-            val shellSuAdbOnlyStatus = repo.getShellSuAdbOnlyStatus()
-            val isShellSuAdbOnlyEnabled = if (shellSuAdbOnlyStatus == "forced") {
+            val shellSuAdbOnlyStatus = if (isManager) repo.getShellSuAdbOnlyStatus() else ""
+            val isShellSuAdbOnlyEnabled = if (!isManager) {
+                false
+            } else if (shellSuAdbOnlyStatus == "forced") {
                 repo.getShellSuAdbOnlyValue() == 1L
             } else {
                 repo.getShellSuAdbOnlyPersistValue() == 1L
             }
-            val isDefaultUmountModules = repo.isDefaultUmountModules()
+            val isDefaultUmountModules = if (isManager) repo.isDefaultUmountModules() else false
             val uiMode = repo.uiMode
             val autoJailbreak = repo.autoJailbreak
             val useSoftReboot = repo.useSoftReboot

@@ -17,7 +17,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.magica.MagicaService
-import me.weishu.kernelsu.ui.LocalMainPagerState
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
 import me.weishu.kernelsu.ui.component.dialog.rememberLoadingDialog
@@ -45,10 +44,9 @@ fun HomePager(
         }
     }
 
-    val mainPagerState = LocalMainPagerState.current
     val actions = HomeActions(
         onInstallClick = { navigator.push(Route.Install) },
-        onOpenSettings = { mainPagerState.animateToPage(3) },
+        onOpenSettings = { navigator.push(Route.Settings) },
         onOpenUrl = uriHandler::openUri,
         onJailbreakClick = {
             loadingDialog.showLoading()

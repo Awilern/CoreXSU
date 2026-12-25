@@ -2,6 +2,9 @@ package me.weishu.kernelsu.ui.screen.settings
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
 import android.net.Uri
 import androidx.compose.ui.platform.LocalContext
@@ -15,9 +18,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.viewModel
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
+import me.weishu.kernelsu.ui.navigation3.LocalNavigator
 import me.weishu.kernelsu.ui.navigation3.Navigator
 import me.weishu.kernelsu.ui.navigation3.Route
 import me.weishu.kernelsu.ui.viewmodel.SettingsViewModel
@@ -27,6 +32,34 @@ fun SettingPager(
     navigator: Navigator,
     bottomInnerPadding: Dp,
     isCurrentPage: Boolean = true,
+) {
+    SettingsContent(
+        navigator = navigator,
+        bottomInnerPadding = bottomInnerPadding,
+        isCurrentPage = isCurrentPage,
+        onBack = null,
+    )
+}
+
+/** Standalone settings entry used when the manager is not fully featured (no pager pages). */
+@Composable
+fun SettingsScreen() {
+    val navigator = LocalNavigator.current
+    val bottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    SettingsContent(
+        navigator = navigator,
+        bottomInnerPadding = bottomPadding,
+        isCurrentPage = true,
+        onBack = dropUnlessResumed { navigator.pop() },
+    )
+}
+
+@Composable
+private fun SettingsContent(
+    navigator: Navigator,
+    bottomInnerPadding: Dp,
+    isCurrentPage: Boolean,
+    onBack: (() -> Unit)?,
 ) {
     val viewModel = viewModel<SettingsViewModel>()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -92,7 +125,7 @@ fun SettingPager(
     )
 
     when (LocalUiMode.current) {
-        UiMode.Miuix -> SettingPagerMiuix(uiState, actions, bottomInnerPadding)
-        UiMode.Material -> SettingPagerMaterial(uiState, actions, bottomInnerPadding)
+        UiMode.Miuix -> SettingPagerMiuix(uiState, actions, bottomInnerPadding, onBack)
+        UiMode.Material -> SettingPagerMaterial(uiState, actions, bottomInnerPadding, onBack)
     }
 }
