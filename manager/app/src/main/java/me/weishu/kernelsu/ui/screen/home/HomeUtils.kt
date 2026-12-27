@@ -7,7 +7,8 @@ import androidx.core.content.pm.PackageInfoCompat
 @Immutable
 data class ManagerVersion(
     val versionName: String,
-    val versionCode: Long
+    val versionCode: Long,
+    val lastUpdateTime: Long
 )
 
 @Immutable
@@ -25,6 +26,7 @@ fun getManagerVersion(context: Context): ManagerVersion {
     val versionCode = PackageInfoCompat.getLongVersionCode(packageInfo)
     return ManagerVersion(
         versionName = packageInfo.versionName!!,
-        versionCode = versionCode
+        versionCode = versionCode,
+        lastUpdateTime = packageInfo.lastUpdateTime
     )
 }

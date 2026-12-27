@@ -5,6 +5,7 @@ import android.os.SystemClock
 import android.system.Os
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,12 +17,12 @@ import me.weishu.kernelsu.BuildConfig
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.data.repository.SettingsRepository
 import me.weishu.kernelsu.data.repository.SettingsRepositoryImpl
+import me.weishu.kernelsu.data.update.AppUpdateChecker
 import me.weishu.kernelsu.getKernelVersion
 import me.weishu.kernelsu.ksuApp
 import me.weishu.kernelsu.ui.screen.home.HomeUiState
 import me.weishu.kernelsu.ui.screen.home.SystemInfo
 import me.weishu.kernelsu.ui.screen.home.getManagerVersion
-import me.weishu.kernelsu.ui.util.checkNewVersion
 import me.weishu.kernelsu.ui.util.getSELinuxStatusRaw
 import me.weishu.kernelsu.ui.util.module.LatestVersionInfo
 import me.weishu.kernelsu.ui.util.resolveDeviceName
@@ -52,8 +53,22 @@ class HomeViewModel(
 
             updateCheckInProgress = true
             try {
-                val latestVersionInfo = checkNewVersion()
-                val interval = if (latestVersionInfo.versionCode > 0) {
+                val latestVersionInfo = try {
+                    AppUpdateChecker.fetchLatest()?.let { info ->
+                        LatestVersionInfo(
+                            versionCode = info.versionCode,
+                            downloadUrl = info.downloadUrl,
+                            changelog = info.changelog,
+                            versionName = info.versionName,
+                            updatedAtMillis = info.updatedAtMillis
+                        )
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    null
+                }
+                val interval = if (latestVersionInfo != null) {
                     _uiState.update { it.copy(latestVersionInfo = latestVersionInfo) }
                     UPDATE_CHECK_INTERVAL_MILLIS
                 } else {
@@ -94,6 +109,7 @@ class HomeViewModel(
             checkUpdateEnabled = settingsRepo.checkUpdate,
             latestVersionInfo = LatestVersionInfo(),
             currentManagerVersionCode = managerVersion.versionCode,
+            currentManagerUpdateTime = managerVersion.lastUpdateTime,
             systemInfo = SystemInfo(
                 kernelVersion = Os.uname().release,
                 managerVersion = "${managerVersion.versionName} (${managerVersion.versionCode}-${managerUAPIVersion})",

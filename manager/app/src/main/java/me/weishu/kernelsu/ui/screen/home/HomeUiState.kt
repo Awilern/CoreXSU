@@ -2,7 +2,17 @@ package me.weishu.kernelsu.ui.screen.home
 
 import androidx.compose.runtime.Immutable
 import me.weishu.kernelsu.KernelVersion
+import me.weishu.kernelsu.data.update.AppUpdateChecker
+import me.weishu.kernelsu.data.update.AppUpdateInfo
 import me.weishu.kernelsu.ui.util.module.LatestVersionInfo
+
+private fun LatestVersionInfo.toAppUpdateInfo() = AppUpdateInfo(
+    versionName = versionName,
+    versionCode = versionCode,
+    downloadUrl = downloadUrl,
+    changelog = changelog,
+    updatedAtMillis = updatedAtMillis
+)
 
 @Immutable
 data class HomeUiState(
@@ -23,6 +33,7 @@ data class HomeUiState(
     val checkUpdateEnabled: Boolean,
     val latestVersionInfo: LatestVersionInfo,
     val currentManagerVersionCode: Long,
+    val currentManagerUpdateTime: Long,
     val systemInfo: SystemInfo,
 ) {
     val isSELinuxPermissive: Boolean
@@ -56,7 +67,12 @@ data class HomeUiState(
         get() = isManager && !isManagerPrBuild && isKernelPrBuild
 
     val hasUpdate: Boolean
-        get() = latestVersionInfo.versionCode > currentManagerVersionCode
+        get() = latestVersionInfo.downloadUrl.isNotEmpty() &&
+                AppUpdateChecker.isUpdateAvailable(
+                    currentManagerVersionCode,
+                    currentManagerUpdateTime,
+                    latestVersionInfo.toAppUpdateInfo()
+                )
 }
 
 @Immutable

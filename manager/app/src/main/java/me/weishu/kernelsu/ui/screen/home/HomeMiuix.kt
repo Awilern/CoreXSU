@@ -217,7 +217,10 @@ private fun UpdateCard(
         exit = shrinkVertically() + fadeOut()
     ) {
         WarningCard(
-            message = stringResource(id = R.string.new_version_available, newVersion.versionCode),
+            message = stringResource(
+                id = R.string.new_version_available,
+                newVersion.versionName.ifEmpty { newVersion.versionCode.toString() }
+            ),
             level = WarningLevel.Notice,
             onClick = {
                 if (newVersion.changelog.isEmpty()) {
@@ -728,6 +731,7 @@ private fun previewHomeScreenState(
     checkUpdateEnabled = false,
     latestVersionInfo = LatestVersionInfo(),
     currentManagerVersionCode = 10000,
+    currentManagerUpdateTime = 0L,
     systemInfo = previewSystemInfo.copy(selinuxStatus = selinuxStatus),
     kernelUAPIVersion = 1,
     managerUAPIVersion = 1,

@@ -41,6 +41,11 @@ CoreXSU 保留上游 Root 管理能力，并加入自定义背景、内置 LSPos
 - 未 root 时也可打开应用，首页提供「设置」入口，可先体验自定义背景等功能。
 - 非完整 Root 模式下会减少预加载页面，避免设置页卡顿或无响应。
 
+### 🔔 版本更新
+- 应用启动后从 GitHub Release（`Awilern/CoreXSU`）检查 CoreXSU 新版本，首页以提示卡片显示新版本号。
+- 点击卡片可查看更新日志，确认后由浏览器打开 Release 中的 APK 下载链接；不做应用内下载/安装，不申请安装未知应用权限。
+- 同版本（versionCode 固定 `32767`）通过替换 Release 资产并更新其 `updated_at` 触发提示，同时兼容资产/标签中的 4~6 位构建号比较。
+
 ### 🔧 上游能力
 - 基于 KernelSU v3.3.2 的完整 Root 管理：超级用户授权、模块安装与管理、App Profile、SELinux hide、深色/浅色主题、Material / Miuix 双 UI 等。
 - 页面结构、权限与模块挂载逻辑与上游保持一致，便于后续跟进上游更新。
@@ -102,6 +107,7 @@ cd manager
 
 ## 📋 更新记录
 
+- **2026-12-27**：新增通过 GitHub Release 检查 CoreXSU 更新：应用启动后请求 `releases/latest`，首页提示新版本并跳转浏览器下载 APK（不做应用内下载/安装）；同版本时按 Release 资产 `updated_at` 与已安装 APK 更新时间比较。
 - **2026-12-25**：优化模块配置页稳定性；修复无 root / 未激活时设置页卡顿与不可达问题；自定义背景并入主题设置，支持透明度、位置、缩放与位置预览；完成 Manager 分层重构。
 - **2026-12-23**：修复 Ghost Key 越狱后管理器不显示 Root 的问题：ksud 默认包名改为 `io.github.corexsu`，`late-load` 后正确重启 CoreXSU 管理器以重新获取内核驱动 fd（失败时 `monkey` 兜底）。
 - **2026-12-20**：版本号固定为 `v3.3.2-corexsu`（32767）；内置全部 8 个 KMI 的自定义内核模块（包名 `io.github.corexsu` + CoreXSU 签名），Ghost Key 越狱后可识别 CoreXSU 为管理器。

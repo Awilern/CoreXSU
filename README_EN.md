@@ -41,6 +41,11 @@ CoreXSU keeps the upstream Root management capabilities and adds a custom app ba
 - The app opens even without root: the Home page provides a **Settings** entry so you can try features such as custom background.
 - In non-full Root mode it reduces preloaded pages to avoid a laggy or unresponsive Settings page.
 
+### 🔔 App updates
+- On app launch, CoreXSU checks for a new version from GitHub Releases (`Awilern/CoreXSU`) and shows a notice card on the Home page with the release version name.
+- Tapping the card shows the changelog; after confirmation the browser opens the APK download link from the Release. There is no in-app download/install and no request-install-packages permission.
+- With the fixed versionCode (`32767`), replacing the Release asset updates its `updated_at` and triggers the notice; 4–6 digit build numbers in the tag/asset name are also compared when present.
+
 ### 🔧 Upstream capabilities
 - Full Root management inherited from KernelSU v3.3.2: superuser grants, module installation and management, App Profile, SELinux hide, dark/light themes, Material / Miuix dual UI, etc.
 - Page structure, permissions and module mounting logic stay close to upstream for easier future sync.
@@ -102,6 +107,7 @@ Output: `manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 
 ## 📋 Changelog
 
+- **2026-12-27**: Added GitHub Release update check for CoreXSU: on launch the app requests `releases/latest`, shows the new version on the Home page and opens the APK download in the browser (no in-app download/install); for the same version it compares the Release asset `updated_at` with the installed APK's update time.
 - **2026-12-25**: Improved module config page stability; fixed a laggy/unreachable Settings page when not rooted or not activated; merged custom background into Theme settings with opacity, position, zoom and position preview; completed Manager layering refactoring.
 - **2026-12-23**: Fixed CoreXSU not showing root after Ghost Key jailbreak: ksud now defaults to package `io.github.corexsu`, and `late-load` restarts the CoreXSU manager (with a `monkey` fallback) so it receives a fresh kernel driver fd.
 - **2026-12-20**: Version pinned to `v3.3.2-corexsu` (32767); bundled custom kernel modules for all 8 KMIs (package `io.github.corexsu` + CoreXSU signature) so Ghost Key jailbreak recognizes CoreXSU as the manager.
