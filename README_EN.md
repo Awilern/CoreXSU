@@ -107,6 +107,7 @@ Output: `manager/app/build/outputs/apk/debug/CoreXSU_*-debug.apk`
 
 ## 📋 Changelog
 
+- **2026-12-27**: Fixed startup and page-switch jank when not rooted / not activated: the full-featured capability check is now a process-wide cache refreshed on an IO thread instead of repeated root shell handshakes on the main thread; added `CapabilitiesTest` unit tests.
 - **2026-12-27**: Added GitHub Release update check for CoreXSU: on launch the app requests `releases/latest`, shows the new version on the Home page and opens the APK download in the browser (no in-app download/install); for the same version it compares the Release asset `updated_at` with the installed APK's update time.
 - **2026-12-25**: Improved module config page stability; fixed a laggy/unreachable Settings page when not rooted or not activated; merged custom background into Theme settings with opacity, position, zoom and position preview; completed Manager layering refactoring.
 - **2026-12-23**: Fixed CoreXSU not showing root after Ghost Key jailbreak: ksud now defaults to package `io.github.corexsu`, and `late-load` restarts the CoreXSU manager (with a `monkey` fallback) so it receives a fresh kernel driver fd.

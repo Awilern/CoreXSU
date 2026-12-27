@@ -16,6 +16,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.R
+import me.weishu.kernelsu.core.ksu.invalidateFullFeaturedCache
+import me.weishu.kernelsu.core.ksu.refreshFullFeatured
 import me.weishu.kernelsu.magica.MagicaService
 import me.weishu.kernelsu.ui.LocalUiMode
 import me.weishu.kernelsu.ui.UiMode
@@ -50,6 +52,9 @@ fun HomePager(
         onOpenUrl = uriHandler::openUri,
         onJailbreakClick = {
             loadingDialog.showLoading()
+            // Root state may change during jailbreak; drop the cached capability and recompute.
+            invalidateFullFeaturedCache()
+            scope.launch(Dispatchers.IO) { refreshFullFeatured() }
             context.startService(Intent(context, MagicaService::class.java))
             // Manager will be force-stopped and restarted by late-load on success.
             // If that doesn't happen within timeout, jailbreak likely failed.

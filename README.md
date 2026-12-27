@@ -107,6 +107,7 @@ cd manager
 
 ## 📋 更新记录
 
+- **2026-12-27**：修复无 root / 未激活状态下的启动与切页卡顿：把 full-featured 能力判断改为进程级缓存并在 IO 线程刷新，不再在主线程反复做 root shell 握手；新增 `CapabilitiesTest` 单测。
 - **2026-12-27**：新增通过 GitHub Release 检查 CoreXSU 更新：应用启动后请求 `releases/latest`，首页提示新版本并跳转浏览器下载 APK（不做应用内下载/安装）；同版本时按 Release 资产 `updated_at` 与已安装 APK 更新时间比较。
 - **2026-12-25**：优化模块配置页稳定性；修复无 root / 未激活时设置页卡顿与不可达问题；自定义背景并入主题设置，支持透明度、位置、缩放与位置预览；完成 Manager 分层重构。
 - **2026-12-23**：修复 Ghost Key 越狱后管理器不显示 Root 的问题：ksud 默认包名改为 `io.github.corexsu`，`late-load` 后正确重启 CoreXSU 管理器以重新获取内核驱动 fd（失败时 `monkey` 兜底）。

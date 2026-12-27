@@ -8,6 +8,11 @@ import android.system.Os
 import android.util.Log
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import me.weishu.kernelsu.core.ksu.refreshFullFeatured
 import me.weishu.kernelsu.data.repository.SettingsRepositoryImpl
 import me.weishu.kernelsu.data.repository.AppCatalog
 import okhttp3.Cache
@@ -50,6 +55,9 @@ class KernelSUApplication : Application(), ViewModelStoreOwner {
         if (!isUserUnlocked()) {
             return
         }
+
+        // Resolve root capability off the main thread once at startup; isFullFeatured() reads the cache.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { refreshFullFeatured() }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             val enable = SettingsRepositoryImpl().enablePredictiveBack

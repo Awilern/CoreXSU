@@ -26,7 +26,8 @@ import me.weishu.kernelsu.ui.screen.home.getManagerVersion
 import me.weishu.kernelsu.ui.util.getSELinuxStatusRaw
 import me.weishu.kernelsu.ui.util.module.LatestVersionInfo
 import me.weishu.kernelsu.ui.util.resolveDeviceName
-import me.weishu.kernelsu.core.ksu.rootAvailable
+import me.weishu.kernelsu.core.ksu.isFullFeatured
+import me.weishu.kernelsu.core.ksu.refreshFullFeatured
 
 class HomeViewModel(
     private val settingsRepo: SettingsRepository = SettingsRepositoryImpl()
@@ -45,6 +46,7 @@ class HomeViewModel(
 
     fun refresh() {
         viewModelScope.launch {
+            refreshFullFeatured()
             val baseState = withContext(Dispatchers.IO) { buildState() }
             _uiState.update { baseState.copy(latestVersionInfo = it.latestVersionInfo) }
             if (!baseState.checkUpdateEnabled || updateCheckInProgress ||
@@ -88,7 +90,9 @@ class HomeViewModel(
         val kernelUAPIVersion = if (isManager) Natives.kernelUAPIVersion else null
         val managerUAPIVersion = Natives.managerUAPIVersion
         val lkmMode = ksuVersion?.let { if (kernelVersion.isGKI()) Natives.isLkmMode else null }
-        val isRootAvailable = rootAvailable()
+        // Read the process-wide cache instead of doing a blocking root handshake on the caller
+        // thread; refresh() updates the cache on Dispatchers.IO before rebuilding the state.
+        val isRootAvailable = isManager && isFullFeatured()
         val managerVersion = getManagerVersion(ksuApp)
 
         return HomeUiState(

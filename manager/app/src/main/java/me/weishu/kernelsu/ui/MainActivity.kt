@@ -1,6 +1,7 @@
 package me.weishu.kernelsu.ui
 
 import me.weishu.kernelsu.core.ksu.isFullFeatured
+import me.weishu.kernelsu.core.ksu.refreshFullFeatured
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -58,6 +59,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.constrainWidth
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigationevent.NavigationEventInfo
@@ -67,6 +69,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.R
@@ -156,6 +159,7 @@ class MainActivity : ComponentActivity() {
 
         val isManager = Natives.isManager
         if (isManager && Natives.kernelUAPIVersion == Natives.managerUAPIVersion) install()
+        lifecycleScope.launch { refreshFullFeatured() }
 
         if (savedInstanceState == null) intent?.let { intentChannel.trySend(it) }
 
@@ -365,6 +369,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        lifecycleScope.launch { refreshFullFeatured() }
     }
 
     override fun onNewIntent(intent: Intent) {
